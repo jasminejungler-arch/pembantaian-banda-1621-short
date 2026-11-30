@@ -312,15 +312,18 @@ export const MapVideo: React.FC<{ story: Story }> = ({ story }) => {
           const dy = co.dy ?? -220;
           const by = Math.min(H * 0.68, Math.max(190, py + dy));
           const above = by < py;
+          const showPointer = Math.hypot(bx - px, by - py) > 35;
           return (
             <g opacity={s}>
-              <path
-                d={`M ${bx} ${above ? by + 10 : by - 70} Q ${bx + 50} ${(by + py) / 2} ${px} ${py + (above ? -24 : 24)}`}
-                fill="none"
-                stroke="#FFE14D"
-                strokeWidth={8}
-                strokeLinecap="round"
-              />
+              {showPointer && (
+                <path
+                  d={`M ${bx} ${above ? by + 10 : by - 70} Q ${bx + 50} ${(by + py) / 2} ${px} ${py + (above ? -24 : 24)}`}
+                  fill="none"
+                  stroke="#FFE14D"
+                  strokeWidth={8}
+                  strokeLinecap="round"
+                />
+              )}
               <g transform={`translate(${bx} ${by}) scale(${s})`}>
                 <Bubble text={co.text} style="badge" s={1} />
               </g>

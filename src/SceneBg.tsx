@@ -280,8 +280,8 @@ export const SceneBg: React.FC<{ env: Env; t: number; bgImage?: string }> = ({ e
                 />
               );
             })}
-            {/* Warm golden sunbeam shafts slanting across nutmeg grove */}
-            <polygon points={`680,140 940,140 520,${groundY} 240,${groundY}`} fill="url(#sunbeam)" opacity={0.65} />
+            {/* Soft volumetric golden crepuscular sunbeams starting cleanly above frame */}
+            <polygon points={`690,-30 980,-30 520,${groundY} 220,${groundY}`} fill="url(#sunbeam)" opacity={0.55} filter="url(#farBlur)" />
             {/* Seamless shoreline rocky bank transitioning 3D sea -> foreground grove */}
             <rect x={0} y={groundY - 42} width={W} height={46} fill="url(#shoreBlend)" />
             {/* Midground lush sculpted nutmeg trees flanking Gunung Api cleanly (center open for volcano!) */}
@@ -444,8 +444,8 @@ export const SceneBg: React.FC<{ env: Env; t: number; bgImage?: string }> = ({ e
               <polygon points="600,-215 660,-280 720,-215" />
             </g>
             {/* Volumetric diagonal Northern European light shafts framing the statue */}
-            <polygon points={`660,0 910,0 590,${groundY} 310,${groundY}`} fill="url(#hoornRay)" />
-            <polygon points={`320,0 520,0 240,${groundY} 60,${groundY}`} fill="url(#hoornRay)" opacity={0.55} />
+            <polygon points={`660,-30 930,-30 590,${groundY} 300,${groundY}`} fill="url(#hoornRay)" filter="url(#farBlur)" />
+            <polygon points={`320,-30 530,-30 240,${groundY} 50,${groundY}`} fill="url(#hoornRay)" opacity={0.55} filter="url(#farBlur)" />
             {/* Mid-far 17th-century Dutch brick stepped-gable houses of Hoorn */}
             {[
               [82, 335, 178, "#8c3d2a"],

@@ -453,7 +453,7 @@ export const AttackArrow: React.FC<{ a: number[]; c: number[]; b: number[]; p: n
 
 export const Bubble: React.FC<{ text: string; style?: "cloud" | "speech" | "badge"; s: number }> = ({ text, style = "speech", s }) => {
   const fs = 36;
-  const w = Math.max(152, text.length * fs * 0.62 + 58);
+  const w = Math.max(168, text.length * fs * 0.69 + 72);
   const h = fs + 36;
   const fill = style === "badge" ? "#1d3880" : "#fffdf5";
   const color = style === "badge" ? "#fff8dc" : INK;

@@ -113,7 +113,7 @@ def main():
                 px, py = co.get("x", 0.5) * W, co.get("y", 0.4) * H
             bx = min(W - 220, max(220, px))
             by = min(H * 0.68, max(190, py + co.get("dy", -220)))
-            tw = max(152, len(co["text"]) * 36 * 0.62 + 58)
+            tw = max(168, len(co["text"]) * 36 * 0.69 + 72)
             boxes.append((f"Callout:{co['text']}", (bx - tw / 2, by - 72, bx + tw / 2, by), "text"))
 
         # 6. Characters + speech bubbles (check start position AND end position if moving!)
@@ -135,7 +135,7 @@ def main():
                 boxes.append((f"Char:{c['id']}({tag})", (x - cw / 2, y - ch, x + cw / 2, y), f"char:{ci}:{tag}"))
                 if c.get("bubble") and tag == "start":
                     btxt = c["bubble"]["text"]
-                    bw = max(152, len(btxt) * 36 * 0.62 + 58)
+                    bw = max(168, len(btxt) * 36 * 0.69 + 72)
                     face = c.get("face", "right")
                     bx = min(W - 210, max(210, x + (-42 if face == "left" else 42)))
                     by = max(150, (y - 335 * s) - 28)
