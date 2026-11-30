@@ -1,6 +1,7 @@
 import React from "react";
 import { Img, staticFile } from "remotion";
 import { H, W } from "./geo";
+import { is3DTerrainEnv, ThreeTerrainBg } from "./ThreeTerrainBg";
 import type { Beat } from "./types";
 
 const INK = "#161616";
@@ -15,554 +16,689 @@ const PAL: Record<Env, { sky: [string, string]; far: string; mid: string; ground
   palace: { sky: ["#b98245", "#e2bd7e"], far: "#9a6632", mid: "#7c4c22", ground: "#8b5a2b", groundDark: "#5c3918" },
   pendopo: { sky: ["#5c341d", "#9e6a3a"], far: "#6e4226", mid: "#522e18", ground: "#9e7b52", groundDark: "#6e5130" },
   yuan_hall: { sky: ["#4c1215", "#7a1d1f"], far: "#5a1417", mid: "#8c1e22", ground: "#4a1719", groundDark: "#2d0c0e" },
-  banda_island: { sky: ["#4ca8db", "#d8f2f5"], far: "#2d7c8e", mid: "#2b6b3e", ground: "#5c8c3c", groundDark: "#386024" },
-  banda_council: { sky: ["#3e94c8", "#f3dfb8"], far: "#2d7d94", mid: "#5c3b20", ground: "#8f6f48", groundDark: "#5e462a" },
-  banda_mountain: { sky: ["#1f2c3c", "#6c7682"], far: "#2d3a46", mid: "#22342c", ground: "#3b4a3a", groundDark: "#1f2a22" },
-  hoorn_square: { sky: ["#5d7590", "#cbd5df"], far: "#6c594b", mid: "#7e4632", ground: "#8b857a", groundDark: "#5d5850" },
+  banda_island: { sky: ["#3a95cc", "#d8f2f5"], far: "#2d7c8e", mid: "#2b6b3e", ground: "#5c8c3c", groundDark: "#2f531d" },
+  banda_council: { sky: ["#3e94c8", "#f3dfb8"], far: "#2d7d94", mid: "#5c3b20", ground: "#8f6a42", groundDark: "#523a20" },
+  banda_mountain: { sky: ["#1f2c3c", "#6c7682"], far: "#2d3a46", mid: "#22342c", ground: "#354634", groundDark: "#18231a" },
+  hoorn_square: { sky: ["#4e6785", "#d4dde6"], far: "#6c594b", mid: "#7e4632", ground: "#857f74", groundDark: "#504c45" },
   manhattan_colonial: { sky: ["#6fa9d4", "#e6dec8"], far: "#4e7a96", mid: "#8c6d4e", ground: "#8f7a5a", groundDark: "#64533a" },
   manhattan_modern: { sky: ["#16223d", "#c86d44"], far: "#233354", mid: "#1c2a44", ground: "#22304a", groundDark: "#10192b" },
-  treaty_hall: { sky: ["#4a3220", "#7c5838"], far: "#5a3c24", mid: "#422b18", ground: "#6e4c2e", groundDark: "#452d18" },
-  dark_banda: { sky: ["#182230", "#4a535e"], far: "#232e3c", mid: "#1f3028", ground: "#354032", groundDark: "#1c241c" },
+  treaty_hall: { sky: ["#4a3220", "#7c5838"], far: "#5a3c24", mid: "#422b18", ground: "#694729", groundDark: "#3a2412" },
+  dark_banda: { sky: ["#141e2b", "#404b58"], far: "#232e3c", mid: "#1f3028", ground: "#2b372a", groundDark: "#141b15" },
   throne: { sky: ["#541f1f", "#8a4232"], far: "#662828", mid: "#7a3630", ground: "#781f24", groundDark: "#4e1216" },
-  battlefield: { sky: ["#6e5c52", "#d6a772"], far: "#786250", mid: "#5e4b3c", ground: "#8c6d49", groundDark: "#5c452b" },
+  battlefield: { sky: ["#5a4038", "#d69458"], far: "#786250", mid: "#5e4b3c", ground: "#7d5d3d", groundDark: "#4a3520" },
   city: { sky: ["#80bbe3", "#e8f2f6"], far: "#b9b2a2", mid: "#a79b86", ground: "#b8a88a", groundDark: "#968568" },
-  forest: { sky: ["#6aaad6", "#d2ead2"], far: "#3f6f46", mid: "#2d5a34", ground: "#4f7e34", groundDark: "#325720" },
+  forest: { sky: ["#6aaad6", "#d2ead2"], far: "#3f6f46", mid: "#2d5a34", ground: "#4f7e34", groundDark: "#2b4d1b" },
   night: { sky: ["#0c1933", "#243963"], far: "#192848", mid: "#213358", ground: "#293954", groundDark: "#1a253a" },
   tent: { sky: ["#c9ad7a", "#e8d2a2"], far: "#b8975e", mid: "#a8874e", ground: "#8a6a3e", groundDark: "#6e532e" },
 };
 
-/** Pro layered ground-level diorama with atmospheric depth, parallax silhouettes, lighting shafts & floating particles. */
+/** Pro-animator multi-layered botanical Nutmeg tree with swaying canopy, bark grain & split golden nutmeg pods. */
+const NutmegTree: React.FC<{ x: number; y: number; scale?: number; t: number; seed: number; dark?: boolean }> = ({
+  x,
+  y,
+  scale = 1,
+  t,
+  seed,
+  dark = false,
+}) => {
+  const sway = Math.sin(t * 1.45 + seed * 1.7) * 2.2;
+  const bark = dark ? "#2a1e16" : "#5e3b1f";
+  const barkHi = dark ? "#3b2c20" : "#80542f";
+  const leafDeep = dark ? "#14241a" : "#1f5228";
+  const leafMid = dark ? "#1d3324" : "#2e7334";
+  const leafHi = dark ? "#274430" : "#4ea13f";
+  const fruitCol = dark ? "#a87e28" : "#f0be3c";
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      {/* Grounded shadow pool under tree */}
+      <ellipse cx={4} cy={6} rx={72} ry={16} fill="#000" opacity={0.28} />
+      {/* Tapered curved trunk + forks */}
+      <path d="M -22 4 Q -14 -85 -10 -185 L 14 -185 Q 16 -85 24 4 Z" fill={bark} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+      <path d="M -12 -6 Q -7 -85 -4 -175" fill="none" stroke={barkHi} strokeWidth={6} strokeLinecap="round" opacity={0.55} />
+      <path d="M -6 -145 L -46 -196 L -34 -204 L 4 -156 Z" fill={bark} stroke={INK} strokeWidth={3} />
+      <path d="M 6 -152 L 48 -198 L 36 -206 L -2 -162 Z" fill={bark} stroke={INK} strokeWidth={3} />
+      {/* Swaying multi-tier dappled tropical foliage crown */}
+      <g transform={`translate(0 -180) rotate(${sway}) translate(0 180)`}>
+        {/* Deep shadow under-canopy */}
+        <ellipse cx={-56} cy={-196} rx={58} ry={46} fill={leafDeep} stroke={INK} strokeWidth={3.5} />
+        <ellipse cx={58} cy={-192} rx={56} ry={44} fill={leafDeep} stroke={INK} strokeWidth={3.5} />
+        <ellipse cx={0} cy={-184} rx={74} ry={50} fill={leafDeep} stroke={INK} strokeWidth={3.5} />
+        {/* Rich mid foliage clusters */}
+        <circle cx={-48} cy={-224} r={54} fill={leafMid} stroke={INK} strokeWidth={3.5} />
+        <circle cx={46} cy={-220} r={52} fill={leafMid} stroke={INK} strokeWidth={3.5} />
+        <circle cx={0} cy={-258} r={66} fill={leafMid} stroke={INK} strokeWidth={3.5} />
+        {/* Sunlit upper leaf crown highlights */}
+        <path d="M -78 -232 Q -52 -268 -16 -248 Q -42 -224 -78 -232 Z" fill={leafHi} opacity={0.85} />
+        <path d="M -38 -278 Q 2 -320 46 -272 Q 6 -254 -38 -278 Z" fill={leafHi} opacity={0.9} />
+        <path d="M 16 -238 Q 52 -262 82 -226 Q 48 -210 16 -238 Z" fill={leafHi} opacity={0.75} />
+        {/* Hanging split golden nutmeg pods with crimson mace seeds */}
+        {[
+          [-38, -206],
+          [34, -200],
+          [-6, -242],
+          [16, -268],
+        ].map(([nx, ny], idx) => (
+          <g key={idx} transform={`translate(${nx} ${ny})`}>
+            <line x1={0} y1={-12} x2={0} y2={-4} stroke={bark} strokeWidth={2.5} />
+            <circle cx={0} cy={2} r={9.5} fill={fruitCol} stroke={INK} strokeWidth={2.5} />
+            <ellipse cx={0} cy={3} rx={4} ry={5.5} fill="#8c261c" />
+            <circle cx={-2.5} cy={-1} r={2} fill="#fff4bd" opacity={0.8} />
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+};
+
+/** Graceful swaying coastal Banda coconut palm for outer depth framing. */
+const CoastalPalm: React.FC<{ x: number; y: number; flip?: number; scale?: number; t: number; seed: number; dark?: boolean }> = ({
+  x,
+  y,
+  flip = 1,
+  scale = 1,
+  t,
+  seed,
+  dark = false,
+}) => {
+  const sway = Math.sin(t * 1.9 + seed * 2.1) * (dark ? 4.8 : 2.6);
+  const trunkCol = dark ? "#1b1d1c" : "#6b4728";
+  const frondDark = dark ? "#111e18" : "#215a2a";
+  const frondLit = dark ? "#1d3127" : "#3a8538";
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip * scale} ${scale})`}>
+      {/* Curved ringed palm trunk */}
+      <path d="M -14 10 Q 12 -110 56 -248 L 70 -244 Q 32 -106 12 10 Z" fill={trunkCol} stroke={INK} strokeWidth={3.5} />
+      {/* Swaying palm frond crown */}
+      <g transform={`translate(62 -246) rotate(${sway})`}>
+        {[-145, -100, -55, -12, 28, 70].map((ang, i) => (
+          <g key={i} transform={`rotate(${ang})`}>
+            <path
+              d="M 0 0 Q 54 -34 118 -4 Q 68 -8 0 12 Z"
+              fill={i % 2 === 0 ? frondLit : frondDark}
+              stroke={INK}
+              strokeWidth={3}
+              strokeLinejoin="round"
+            />
+          </g>
+        ))}
+        <circle cx={-6} cy={8} r={9} fill={dark ? "#201a12" : "#5c3b1c"} stroke={INK} strokeWidth={2.5} />
+        <circle cx={8} cy={12} r={9} fill={dark ? "#201a12" : "#6c4622"} stroke={INK} strokeWidth={2.5} />
+      </g>
+    </g>
+  );
+};
+
+/** Distant 17th-century Maluku kora-kora / Nusantara sailing spice boat gliding over the 3D Banda Sea. */
+const DistantShip: React.FC<{ x: number; y: number; scale?: number; flip?: number; t: number; tint?: string }> = ({
+  x,
+  y,
+  scale = 1,
+  flip = 1,
+  t,
+  tint = "#f4e5c0",
+}) => {
+  const bob = Math.sin(t * 2.2 + x * 0.02) * 3.2;
+  const rock = Math.sin(t * 1.6 + x * 0.01) * 2.5;
+  return (
+    <g transform={`translate(${x} ${y + bob}) scale(${flip * scale} ${scale}) rotate(${rock})`} opacity={0.86}>
+      {/* Subtle water wake shimmer */}
+      <ellipse cx={0} cy={18} rx={48} ry={5} fill="#e8f7fa" opacity={0.4} />
+      <path d="M -42 2 L -28 16 L 30 16 L 44 -2 L 32 4 L -32 4 Z" fill="#4f2e17" stroke={INK} strokeWidth={2.5} />
+      <line x1={-2} y1={4} x2={-2} y2={-58} stroke="#361e0e" strokeWidth={3.5} />
+      <path d="M -4 -52 Q 28 -30 34 -4 L -4 -6 Z" fill={tint} stroke="#361e0e" strokeWidth={2.5} />
+      <path d="M -6 -44 Q -24 -26 -28 -6 L -6 -6 Z" fill={tint} opacity={0.88} stroke="#361e0e" strokeWidth={2} />
+    </g>
+  );
+};
+
+/** Pro layered hybrid 3D Three.js + 2.5D multi-plane parallax diorama engine. */
 export const SceneBg: React.FC<{ env: Env; t: number; bgImage?: string }> = ({ env, t, bgImage }) => {
   const p = PAL[env];
   const groundY = H * 0.61;
-  const far = -t * 7;
-  const mid = -t * 16;
-  const fg = -t * 28;
+  const ct = Math.min(t, 8.0);
+  // 5-plane 2.5D parallax speeds
+  const far = -ct * 7;
+  const mid = -ct * 18;
+  const near = -ct * 28;
+  const fg = -ct * 44;
 
   if (bgImage) {
     return (
       <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
         <Img
           src={staticFile(bgImage)}
-          style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(3px) saturate(1.06)", transform: `scale(${1.08 + t * 0.008})` }}
+          style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(3px) saturate(1.06)", transform: `scale(${1.08 + ct * 0.008})` }}
         />
       </div>
     );
   }
 
+  const has3D = is3DTerrainEnv(env);
   const interior = env === "palace" || env === "pendopo" || env === "yuan_hall" || env === "treaty_hall" || env === "throne" || env === "tent";
   const isJavaneseHall = env === "pendopo" || env === "palace";
   const isYuanHall = env === "yuan_hall";
   const isTreatyHall = env === "treaty_hall";
+  const isHoorn = env === "hoorn_square";
+  const pushScale = isHoorn || isTreatyHall ? 1 + ct * 0.011 : 1;
 
   return (
-    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={p.sky[0]} />
-          <stop offset="100%" stopColor={p.sky[1]} />
-        </linearGradient>
-        <linearGradient id="grd" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={p.ground} />
-          <stop offset="100%" stopColor={p.groundDark} />
-        </linearGradient>
-        <linearGradient id="sunbeam" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#fff3c4" stopOpacity={0.28} />
-          <stop offset="100%" stopColor="#fff3c4" stopOpacity={0} />
-        </linearGradient>
-        <radialGradient id="sceneVignette" cx="50%" cy="48%" r="74%">
-          <stop offset="55%" stopColor="#000" stopOpacity={0} />
-          <stop offset="100%" stopColor="#000" stopOpacity={0.38} />
-        </radialGradient>
-        <filter id="soft">
-          <feGaussianBlur stdDeviation={2.8} />
-        </filter>
-        <filter id="farBlur">
-          <feGaussianBlur stdDeviation={5} />
-        </filter>
-      </defs>
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", backgroundColor: p.sky[0] }}>
+      {/* === LAYER 0: TRUE 3D THREE.JS SCULPTED VOLCANIC MOUNTAINS, CALDERA STEAM & ANIMATED 3D OCEAN === */}
+      {has3D && <ThreeTerrainBg env={env} t={t} />}
 
-      <rect width={W} height={H} fill="url(#sky)" />
+      {/* === LAYERS 1–5: 2.5D MULTI-PLANE PARALLAX DIORAMA, BOTANICAL TREES, ARCHITECTURE & ATMOSPHERE === */}
+      <svg
+        width={W}
+        height={H}
+        style={{
+          position: "absolute",
+          inset: 0,
+          transform: pushScale > 1 ? `scale(${pushScale})` : undefined,
+          transformOrigin: "50% 48%",
+        }}
+      >
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={p.sky[0]} />
+            <stop offset="100%" stopColor={p.sky[1]} />
+          </linearGradient>
+          <linearGradient id="grd" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={p.ground} />
+            <stop offset="55%" stopColor={p.groundDark} />
+            <stop offset="100%" stopColor="#141816" />
+          </linearGradient>
+          <linearGradient id="sunbeam" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#fff3c4" stopOpacity={0.30} />
+            <stop offset="100%" stopColor="#fff3c4" stopOpacity={0} />
+          </linearGradient>
+          <linearGradient id="hoornRay" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f5f8ff" stopOpacity={0.28} />
+            <stop offset="100%" stopColor="#f5f8ff" stopOpacity={0} />
+          </linearGradient>
+          <linearGradient id="shoreBlend" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={p.ground} stopOpacity={0} />
+            <stop offset="100%" stopColor={p.ground} stopOpacity={0.96} />
+          </linearGradient>
+          <radialGradient id="sceneVignette" cx="50%" cy="46%" r="74%">
+            <stop offset="56%" stopColor="#000" stopOpacity={0} />
+            <stop offset="100%" stopColor="#000" stopOpacity={0.42} />
+          </radialGradient>
+          <filter id="soft">
+            <feGaussianBlur stdDeviation={2.8} />
+          </filter>
+          <filter id="farBlur">
+            <feGaussianBlur stdDeviation={6} />
+          </filter>
+          <filter id="fgBokeh">
+            <feGaussianBlur stdDeviation={4.5} />
+          </filter>
+        </defs>
 
-      {/* Sky details for exteriors */}
-      {!interior && (
-        <g>
-          {/* Glowing sun / moon */}
-          <circle cx={W * 0.78} cy={H * 0.16} r={140} fill={env === "battlefield" ? "#ffad5c" : "#fff7cc"} opacity={0.18} />
-          <circle cx={W * 0.78} cy={H * 0.16} r={env === "night" ? 56 : 78} fill={env === "night" ? "#f4f1d0" : "#fff6c8"} opacity={0.92} />
-          {/* Drifting stylized clouds */}
-          {env !== "night" &&
-            [0, 1, 2].map((i) => {
-              const cx = ((i * 420 + t * (12 + i * 4)) % (W + 360)) - 180;
-              const cy = 190 + i * 115;
+        {/* Draw flat sky ONLY when 3D Three.js sky dome isn't rendering */}
+        {!has3D && <rect width={W} height={H} fill="url(#sky)" />}
+
+        {/* Sky details for non-3D exteriors */}
+        {!interior && !has3D && (
+          <g>
+            <circle cx={W * 0.78} cy={H * 0.16} r={145} fill={isHoorn ? "#ffffff" : "#fff7cc"} opacity={isHoorn ? 0.22 : 0.20} />
+            <circle cx={W * 0.78} cy={H * 0.16} r={env === "night" ? 56 : isHoorn ? 62 : 78} fill={env === "night" ? "#f4f1d0" : "#fff6c8"} opacity={0.92} />
+            {env !== "night" &&
+              [0, 1, 2, 3].map((i) => {
+                const cx = ((i * 340 + t * (14 + i * 5)) % (W + 380)) - 190;
+                const cy = 165 + i * 95;
+                return (
+                  <g key={i} transform={`translate(${cx} ${cy})`} opacity={isHoorn ? 0.56 : 0.65} fill={isHoorn ? "#e7edf2" : "#fffef8"}>
+                    <ellipse cx={0} cy={0} rx={125} ry={36} />
+                    <ellipse cx={-56} cy={9} rx={78} ry={26} />
+                    <ellipse cx={58} cy={11} rx={74} ry={25} />
+                  </g>
+                );
+              })}
+          </g>
+        )}
+
+        {/* === BANDA ISLAND (OVER 3D GUNUNG API BANDA + 3D OCEAN) === */}
+        {env === "banda_island" && (
+          <g>
+            {/* Distant sailing Nusantara spice junks gliding over 3D Banda Sea */}
+            <DistantShip x={205 + far * 1.4} y={groundY - 125} scale={0.78} flip={1} t={t} />
+            <DistantShip x={895 - far * 1.1} y={groundY - 148} scale={0.62} flip={-1} t={t} tint="#efe0b4" />
+            {/* Wheeling distant tropical seabirds */}
+            {[0, 1, 2].map((i) => {
+              const bx = 240 + i * 260 + t * (28 + i * 6);
+              const by = 290 + i * 42 + Math.sin(t * 3 + i) * 14;
+              const wing = Math.sin(t * 7 + i * 2) * 8;
               return (
-                <g key={i} transform={`translate(${cx} ${cy})`} opacity={env === "battlefield" ? 0.35 : 0.65} fill={env === "battlefield" ? "#d6b898" : "#fffef8"}>
-                  <ellipse cx={0} cy={0} rx={110} ry={34} />
-                  <ellipse cx={-48} cy={8} rx={70} ry={26} />
-                  <ellipse cx={54} cy={10} rx={68} ry={24} />
+                <path
+                  key={i}
+                  d={`M ${bx - 16} ${by + wing} Q ${bx - 6} ${by - 8} ${bx} ${by} Q ${bx + 6} ${by - 8} ${bx + 16} ${by + wing}`}
+                  fill="none"
+                  stroke="#1f343c"
+                  strokeWidth={3.2}
+                  strokeLinecap="round"
+                  opacity={0.65}
+                />
+              );
+            })}
+            {/* Warm golden sunbeam shafts slanting across nutmeg grove */}
+            <polygon points={`680,140 940,140 520,${groundY} 240,${groundY}`} fill="url(#sunbeam)" opacity={0.65} />
+            {/* Seamless shoreline rocky bank transitioning 3D sea -> foreground grove */}
+            <rect x={0} y={groundY - 42} width={W} height={46} fill="url(#shoreBlend)" />
+            {/* Midground lush sculpted nutmeg trees flanking Gunung Api cleanly (center open for volcano!) */}
+            <NutmegTree x={115 + mid * 0.65} y={groundY + 18} scale={1.06} t={t} seed={1} />
+            <NutmegTree x={968 + mid * 0.65} y={groundY + 14} scale={1.02} t={t} seed={2} />
+            <NutmegTree x={275 + mid * 0.4} y={groundY - 6} scale={0.76} t={t} seed={3} />
+            <NutmegTree x={818 + mid * 0.4} y={groundY - 8} scale={0.74} t={t} seed={4} />
+            {/* Closer swaying coastal coconut palms framing outer edges */}
+            <CoastalPalm x={-18 + near * 0.55} y={groundY + 40} flip={1} scale={1.25} t={t} seed={1} />
+            <CoastalPalm x={W + 18 + near * 0.55} y={groundY + 35} flip={-1} scale={1.22} t={t} seed={2} />
+          </g>
+        )}
+
+        {/* === BANDA COUNCIL PAVILION (BALAI ORANG KAYA OVER 3D GOLDEN-HOUR GUNUNG API BANDA) === */}
+        {env === "banda_council" && (
+          <g>
+            {/* Distant trading ships anchored in golden-hour 3D Banda harbour */}
+            <DistantShip x={265 + far * 1.2} y={groundY - 122} scale={0.82} flip={1} t={t} tint="#ffefc2" />
+            <DistantShip x={815 - far * 0.9} y={groundY - 135} scale={0.70} flip={-1} t={t} tint="#f7deb0" />
+            {/* Warm golden-hour atmospheric shafts pouring under pavilion eaves */}
+            <polygon points={`220,${H * 0.16} 460,${H * 0.16} 660,${groundY} 340,${groundY}`} fill="url(#sunbeam)" />
+            <polygon points={`610,${H * 0.16} 840,${H * 0.16} 1020,${groundY} 720,${groundY}`} fill="url(#sunbeam)" opacity={0.75} />
+            {/* Carved timber railing overlooking the 3D Banda bay */}
+            <rect x={0} y={groundY - 48} width={W} height={14} fill="#5e371b" stroke="#291508" strokeWidth={3.5} />
+            {Array.from({ length: 13 }).map((_, i) => (
+              <rect key={i} x={i * 92 + 12 + mid * 0.25} y={groundY - 36} width={14} height={38} fill="#4d2c15" stroke="#241206" strokeWidth={2.5} />
+            ))}
+            {/* Open-air carved Maluku wooden pavilion roof + timber rafters */}
+            <path d={`M 0 0 L ${W} 0 L ${W} ${H * 0.155} Q ${W * 0.5} ${H * 0.205} 0 ${H * 0.155} Z`} fill="#4d2b14" stroke="#231207" strokeWidth={5} />
+            <path d={`M 0 ${H * 0.14} Q ${W * 0.5} ${H * 0.19} ${W} ${H * 0.14}`} fill="none" stroke="#8c5426" strokeWidth={6} />
+            <path d={`M 0 ${H * 0.158} Q ${W * 0.5} ${H * 0.208} ${W} ${H * 0.158}`} fill="none" stroke="#E8B838" strokeWidth={7} />
+            {/* Carved Maluku teakwood pillars with gold woven trim */}
+            {[96, W - 96].map((px, i) => (
+              <g key={i} transform={`translate(${px + near * 0.2} 0)`}>
+                <rect x={-30} y={H * 0.145} width={60} height={groundY - H * 0.145} fill="#5e361a" stroke="#241307" strokeWidth={4} />
+                <rect x={-20} y={H * 0.145} width={14} height={groundY - H * 0.145} fill="#82502c" opacity={0.55} />
+                <rect x={-38} y={H * 0.175} width={76} height={22} rx={4} fill="#D8A63A" stroke="#241307" strokeWidth={3} />
+                <rect x={-38} y={groundY - 44} width={76} height={44} rx={4} fill="#726554" stroke="#241307" strokeWidth={3.5} />
+              </g>
+            ))}
+            {/* Gently swaying Maluku brass oil lamps */}
+            {[W * 0.27, W * 0.73].map((lx, i) => {
+              const swing = Math.sin(t * 1.5 + i * 2.1) * 3.5;
+              return (
+                <g key={i} transform={`translate(${lx} ${H * 0.175}) rotate(${swing})`}>
+                  <line x1={0} y1={0} x2={0} y2={112} stroke="#241207" strokeWidth={4.5} />
+                  <circle cx={0} cy={126} r={48} fill="#ffdf7a" opacity={0.24} />
+                  <path d="M -22 112 L 22 112 L 15 134 L -15 134 Z" fill="#D8A63A" stroke={INK} strokeWidth={3.5} />
                 </g>
               );
             })}
-        </g>
-      )}
-
-      {/* === JAVANESE PENDOPO / SINGASARI PALACE === */}
-      {isJavaneseHall && (
-        <g>
-          {/* Warm tropical garden glimpse behind open pendopo */}
-          <rect x={0} y={H * 0.18} width={W} height={groundY - H * 0.18} fill="#79a86b" opacity={0.32} />
-          {/* Distant Mount Arjuno silhouette */}
-          <path d={`M -40 ${groundY} L ${W * 0.28 + far} ${H * 0.34} L ${W * 0.62 + far} ${groundY} Z`} fill="#49684c" opacity={0.35} filter="url(#farBlur)" />
-          {/* Ornate tiered Javanese wooden roof beams (Joglo / Pendopo) */}
-          <rect x={0} y={0} width={W} height={H * 0.19} fill="#462512" />
-          <path d={`M 0 ${H * 0.19} L ${W} ${H * 0.19}`} stroke="#D8A63A" strokeWidth={10} />
-          <path d={`M 0 ${H * 0.21} L ${W} ${H * 0.21}`} stroke="#2C1508" strokeWidth={6} />
-          {/* Carved teakwood pillars (Soko Guru) with gold collars */}
-          {[140, 440, 740, 1020].map((px, i) => (
-            <g key={i} transform={`translate(${px + far * 0.6} 0)`}>
-              <rect x={-34} y={H * 0.19} width={68} height={groundY - H * 0.19} fill="#5C3218" stroke="#2A150A" strokeWidth={4} />
-              <rect x={-26} y={H * 0.19} width={14} height={groundY - H * 0.19} fill="#7B4828" opacity={0.5} />
-              {/* Gold ornamental rings */}
-              <rect x={-42} y={H * 0.21} width={84} height={24} rx={5} fill="#D8A63A" stroke="#2A150A" strokeWidth={3} />
-              <rect x={-44} y={groundY - 46} width={88} height={46} rx={4} fill="#827058" stroke="#2A150A" strokeWidth={4} />
-            </g>
-          ))}
-          {/* Swaying brass oil lamps (lampu pendopo) */}
-          {[W * 0.28, W * 0.72].map((lx, i) => {
-            const swing = Math.sin(t * 1.6 + i * 1.8) * 3.5;
-            return (
-              <g key={i} transform={`translate(${lx} ${H * 0.19}) rotate(${swing})`}>
-                <line x1={0} y1={0} x2={0} y2={135} stroke="#2A150A" strokeWidth={5} />
-                <circle cx={0} cy={148} r={54} fill="#ffdf7a" opacity={0.22} />
-                <path d="M -26 135 L 26 135 L 18 160 L -18 160 Z" fill="#D8A63A" stroke={INK} strokeWidth={4} />
-                <ellipse cx={0} cy={135} rx={28} ry={8} fill="#F2C94C" stroke={INK} strokeWidth={3} />
-              </g>
-            );
-          })}
-          {/* Diagonal warm sunbeams */}
-          <polygon points={`180,${H * 0.19} 360,${H * 0.19} 580,${groundY} 320,${groundY}`} fill="url(#sunbeam)" />
-          <polygon points={`660,${H * 0.19} 840,${H * 0.19} 1020,${groundY} 790,${groundY}`} fill="url(#sunbeam)" />
-          {/* Royal Singasari carved throne backdrop */}
-          <g transform={`translate(${W * 0.30} ${groundY})`}>
-            <path d="M -110 0 L -110 -330 Q 0 -410 110 -330 L 110 0 Z" fill="#2A3478" stroke="#D8A63A" strokeWidth={8} />
-            <circle cx={0} cy={-260} r={42} fill="#F4C430" opacity={0.85} />
           </g>
-        </g>
-      )}
+        )}
 
-      {/* === YUAN IMPERIAL HALL (KUBILAI KHAN) === */}
-      {isYuanHall && (
-        <g>
-          {/* Deep crimson hall wall + imperial gold screen */}
-          <rect x={0} y={0} width={W} height={groundY} fill="#5C1317" />
-          {/* Imperial dragon-gold circular screen behind Kublai */}
-          <circle cx={W * 0.5} cy={H * 0.45} r={250} fill="#8C1D22" stroke="#E8B838" strokeWidth={12} />
-          <circle cx={W * 0.5} cy={H * 0.45} r={210} fill="none" stroke="#E8B838" strokeWidth={4} strokeDasharray="16 10" />
-          {/* Crimson lacquered pillars */}
-          {[120, W - 120].map((px, i) => (
-            <g key={i} transform={`translate(${px} 0)`}>
-              <rect x={-48} y={0} width={96} height={groundY} fill="#9C1C22" stroke="#2C080A" strokeWidth={5} />
-              <rect x={-32} y={0} width={18} height={groundY} fill="#C63238" opacity={0.5} />
-              <rect x={-56} y={H * 0.14} width={112} height={26} fill="#E8B838" stroke="#2C080A" strokeWidth={4} />
-              <rect x={-56} y={groundY - 52} width={112} height={52} fill="#C9A258" stroke="#2C080A" strokeWidth={4} />
-            </g>
-          ))}
-          {/* Hanging crimson imperial banners */}
-          {[280, W - 280].map((bx, i) => (
-            <g key={i} transform={`translate(${bx} 0)`}>
-              <rect x={-36} y={0} width={72} height={340} fill="#B82025" stroke="#E8B838" strokeWidth={5} />
-              <polygon points="-36,340 0,390 36,340" fill="#B82025" stroke="#E8B838" strokeWidth={5} />
-              <circle cx={0} cy={170} r={22} fill="#E8B838" />
-            </g>
-          ))}
-          {/* Dramatic rising glowing embers */}
-          {Array.from({ length: 16 }).map((_, i) => {
-            const ex = ((i * 193 + t * (28 + (i % 4) * 10)) % W);
-            const ey = groundY - (((t * (75 + (i % 5) * 20) + i * 87) % (groundY * 0.85)));
-            return <circle key={i} cx={ex} cy={ey} r={3 + (i % 4)} fill="#ffbf47" opacity={0.75} />;
-          })}
-        </g>
-      )}
-
-      {/* === GENERIC THRONE / TENT === */}
-      {(env === "throne" || env === "tent") && (
-        <g filter="url(#soft)">
-          <rect x={0} y={0} width={W} height={groundY} fill={p.far} />
-          {[0, 1, 2, 3, 4].map((i) => (
-            <g key={i} transform={`translate(${((i * 280 + far) % (W + 280)) - 140} 0)`}>
-              <rect x={-40} y={H * 0.08} width={80} height={groundY - H * 0.08} fill={p.mid} stroke="#00000033" strokeWidth={4} />
-              <rect x={-56} y={H * 0.06} width={112} height={30} fill={p.mid} />
-            </g>
-          ))}
-          {env === "throne" && (
-            <g transform={`translate(${W / 2} ${groundY})`} stroke={INK} strokeWidth={6}>
-              <rect x={-110} y={-420} width={220} height={420} rx={20} fill="#b8862c" />
-              <rect x={-80} y={-380} width={160} height={260} rx={14} fill="#9b1c1c" />
-            </g>
-          )}
-        </g>
-      )}
-
-      {/* === TROPICAL JAVANESE JUNGLE (HUTAN TARIK / MAJAPAHIT) === */}
-      {env === "forest" && (
-        <g>
-          {/* Misty volcano/mountain ridge (Penanggungan / Arjuno) */}
-          <path d={`M -80 ${groundY} L ${W * 0.22 + far} ${H * 0.36} L ${W * 0.55 + far} ${groundY} Z`} fill="#4c7a62" opacity={0.55} filter="url(#farBlur)" />
-          <path d={`M ${W * 0.38 + far} ${groundY} L ${W * 0.78 + far} ${H * 0.31} L ${W + 120} ${groundY} Z`} fill="#3b6852" opacity={0.62} filter="url(#farBlur)" />
-          {/* Rolling jungle hills */}
-          <path d={`M -100 ${H * 0.54} Q ${W * 0.25} ${H * 0.45} ${W * 0.55} ${H * 0.52} Q ${W * 0.85} ${H * 0.44} ${W + 100} ${H * 0.54} L ${W + 100} ${H} L -100 ${H} Z`} fill="#376838" filter="url(#soft)" />
-          {/* Sunbeams through canopy */}
-          <polygon points={`140,0 320,0 560,${groundY} 280,${groundY}`} fill="url(#sunbeam)" />
-          <polygon points={`640,0 820,0 1000,${groundY} 760,${groundY}`} fill="url(#sunbeam)" />
-          {/* Midground lush tropical banyan & palm silhouettes */}
-          {[0, 1, 2, 3, 4].map((i) => {
-            const tx = ((i * 270 + mid) % (W + 270)) - 90;
-            const sway = Math.sin(t * 1.4 + i) * 2.5;
-            return (
-              <g key={i} transform={`translate(${tx} ${groundY + 10}) rotate(${sway * 0.4})`}>
-                <path d="M -18 0 Q -12 -140 -6 -240 L 12 -240 Q 16 -140 22 0 Z" fill="#4f331b" stroke="#26170b" strokeWidth={4} />
-                <circle cx={-48} cy={-245} r={78} fill="#2d5f2e" stroke="#18381a" strokeWidth={4} />
-                <circle cx={48} cy={-240} r={74} fill="#366e32" stroke="#18381a" strokeWidth={4} />
-                <circle cx={0} cy={-295} r={88} fill="#3f7c36" stroke="#18381a" strokeWidth={4} />
-              </g>
-            );
-          })}
-          {/* Drifting golden jungle pollen / light motes */}
-          {Array.from({ length: 14 }).map((_, i) => (
-            <circle
-              key={i}
-              cx={((i * 179 + t * 20) % W)}
-              cy={H * 0.25 + ((i * 97 + Math.sin(t * 1.5 + i) * 30) % (H * 0.4))}
-              r={3 + (i % 3)}
-              fill="#fff3b0"
-              opacity={0.55 + 0.35 * Math.sin(t * 3 + i)}
+        {/* === BANDA MOUNTAIN REFUGE (OVER TOWERING 3D MISTY VOLCANIC PEAKS) === */}
+        {env === "banda_mountain" && (
+          <g>
+            {/* Layered drifting valley mist ribbons cutting across the 3D volcano base */}
+            {[0, 1, 2].map((i) => (
+              <ellipse
+                key={i}
+                cx={((i * 440 + t * (24 + i * 10)) % (W + 460)) - 230}
+                cy={groundY - 120 - i * 85}
+                rx={310}
+                ry={48}
+                fill="#b8c9d6"
+                opacity={0.24}
+                filter="url(#farBlur)"
+              />
+            ))}
+            {/* Midground dark hillside ridge & gnarled mountain trees moving in 2.5D parallax */}
+            <path
+              d={`M -60 ${groundY + 12} Q ${W * 0.25 + mid * 0.4} ${groundY - 95} ${W * 0.54 + mid * 0.4} ${groundY - 38} Q ${W * 0.82 + mid * 0.4} ${groundY - 105} ${W + 60} ${groundY + 12} Z`}
+              fill="#1b2a22"
+              opacity={0.82}
             />
-          ))}
-        </g>
-      )}
-
-      {/* === BATTLEFIELD (DAHA / KEDIRI) === */}
-      {env === "battlefield" && (
-        <g>
-          {/* Silhouetted terracotta brick Candi Bentar gateway of Daha */}
-          <g transform={`translate(${W * 0.5 + far} ${groundY})`} opacity={0.62} fill="#5e3a28" stroke="#2c1910" strokeWidth={4}>
-            {/* Left split gate */}
-            <path d="M -210 0 L -210 -150 L -190 -180 L -175 -240 L -150 -310 L -120 -310 L -120 0 Z" />
-            {/* Right split gate */}
-            <path d="M 120 0 L 120 -310 L 150 -310 L 175 -240 L 190 -180 L 210 -150 L 210 0 Z" />
-            {/* Side fortress walls */}
-            <rect x={-520} y={-110} width={310} height={110} />
-            <rect x={210} y={-110} width={310} height={110} />
+            <NutmegTree x={92 + mid * 0.7} y={groundY + 18} scale={0.96} t={t} seed={5} dark />
+            <NutmegTree x={985 + mid * 0.7} y={groundY + 16} scale={0.94} t={t} seed={6} dark />
+            <CoastalPalm x={-16 + near * 0.6} y={groundY + 34} flip={1} scale={1.15} t={t} seed={3} dark />
+            <CoastalPalm x={W + 16 + near * 0.6} y={groundY + 34} flip={-1} scale={1.15} t={t} seed={4} dark />
           </g>
-          {/* Billowing animated battle smoke plumes */}
-          {[0, 1, 2, 3].map((i) => {
-            const sx = W * (0.14 + i * 0.24) + far * 1.3;
-            const sy = H * 0.49 - ((t * 18 + i * 35) % 90);
-            return <circle key={i} cx={sx} cy={sy} r={95 + (i % 2) * 35} fill="#5c5248" opacity={0.38} filter="url(#farBlur)" />;
-          })}
-          {/* Flying battle embers */}
-          {Array.from({ length: 18 }).map((_, i) => (
-            <circle
-              key={i}
-              cx={((i * 151 + t * 55) % W)}
-              cy={groundY - ((t * 60 + i * 67) % (H * 0.52))}
-              r={2.5 + (i % 4)}
-              fill="#ffae34"
-              opacity={0.78}
-            />
-          ))}
-        </g>
-      )}
+        )}
 
-      {/* === 1667 BREDA TREATY DIPLOMATIC HALL === */}
-      {isTreatyHall && (
-        <g>
-          <rect x={0} y={0} width={W} height={groundY} fill="#4f3520" />
-          {/* Tall Dutch leaded arched windows with warm afternoon light */}
-          {[220, 540, 860].map((wx, i) => (
-            <g key={i} transform={`translate(${wx} 0)`}>
-              <path d={`M -90 ${groundY - 120} L -90 220 Q 0 110 90 220 L 90 ${groundY - 120} Z`} fill="#e9d8a6" stroke="#2c1a0e" strokeWidth={8} />
-              <line x1={0} y1={140} x2={0} y2={groundY - 120} stroke="#2c1a0e" strokeWidth={5} />
-              <line x1={-90} y1={340} x2={90} y2={340} stroke="#2c1a0e" strokeWidth={5} />
-              <line x1={-90} y1={520} x2={90} y2={520} stroke="#2c1a0e" strokeWidth={5} />
-            </g>
-          ))}
-          {/* Oak wainscotting */}
-          <rect x={0} y={groundY - 140} width={W} height={140} fill="#3c2514" stroke="#24150a" strokeWidth={6} />
-          {/* Framed antique world map on center wall */}
-          <rect x={W / 2 - 190} y={240} width={380} height={240} rx={6} fill="#d8c394" stroke="#c89a32" strokeWidth={10} />
-          <path d={`M ${W / 2 - 140} 360 Q ${W / 2} 280 ${W / 2 + 140} 360`} fill="none" stroke="#8a3228" strokeWidth={5} strokeDasharray="10 8" />
-          {/* Diagonal warm sunbeams */}
-          <polygon points={`140,220 310,220 480,${groundY} 220,${groundY}`} fill="url(#sunbeam)" />
-          <polygon points={`760,220 930,220 1050,${groundY} 800,${groundY}`} fill="url(#sunbeam)" />
-        </g>
-      )}
+        {/* === SOMBER DARK BANDA (OVER 3D STORMY VOLCANO + GLOWING CALDERA + 3D DARK SEA) === */}
+        {env === "dark_banda" && (
+          <g>
+            {/* Drifting low storm sea-mist */}
+            {[0, 1].map((i) => (
+              <ellipse
+                key={i}
+                cx={((i * 560 + t * 26) % (W + 520)) - 260}
+                cy={groundY - 55 - i * 45}
+                rx={320}
+                ry={52}
+                fill="#5e7282"
+                opacity={0.22}
+                filter="url(#farBlur)"
+              />
+            ))}
+            {/* Storm-bent silhouetted palms flanking outer margins */}
+            <CoastalPalm x={-22 + near * 0.55} y={groundY + 40} flip={1} scale={1.25} t={t} seed={7} dark />
+            <CoastalPalm x={W + 22 + near * 0.55} y={groundY + 40} flip={-1} scale={1.22} t={t} seed={8} dark />
+            {/* Dual-depth diagonal tropical storm rain (far subtle + near sharper) */}
+            {Array.from({ length: 28 }).map((_, i) => {
+              const rx = (i * 119 + t * 65) % (W + 80) - 40;
+              const ry = (i * 181 + t * 390) % (groundY + 120);
+              return <line key={`far_${i}`} x1={rx} y1={ry} x2={rx - 14} y2={ry + 42} stroke="#8ba6bc" strokeOpacity={0.20} strokeWidth={2} />;
+            })}
+            {Array.from({ length: 18 }).map((_, i) => {
+              const rx = (i * 167 + t * 115) % (W + 100) - 50;
+              const ry = (i * 223 + t * 560) % H;
+              return <line key={`near_${i}`} x1={rx} y1={ry} x2={rx - 22} y2={ry + 68} stroke="#bdd4e6" strokeOpacity={0.30} strokeWidth={2.8} />;
+            })}
+          </g>
+        )}
 
-      {/* === BANDA ISLANDS VOLCANIC NUTMEG GROVE === */}
-      {env === "banda_island" && (
-        <g>
-          {/* Turquoise Banda Sea horizon */}
-          <rect x={0} y={H * 0.48} width={W} height={groundY - H * 0.48} fill="#368da3" />
-          {/* Iconic Gunung Api Banda volcanic cone */}
-          <path d={`M ${W * 0.14 + far} ${H * 0.56} L ${W * 0.46 + far} ${H * 0.24} L ${W * 0.54 + far} ${H * 0.24} L ${W * 0.88 + far} ${H * 0.56} Z`} fill="#3b6e56" stroke="#224234" strokeWidth={4} />
-          <path d={`M ${W * 0.46 + far} ${H * 0.24} Q ${W * 0.50 + far} ${H * 0.18} ${W * 0.56 + far} ${H * 0.14}`} fill="none" stroke="#eef6f7" strokeWidth={14} strokeLinecap="round" opacity={0.45} filter="url(#soft)" />
-          {/* Lush nutmeg trees with tiny golden fruits */}
-          {[110, 340, 740, 960].map((tx, i) => (
-            <g key={i} transform={`translate(${tx + mid * 0.5} ${groundY + 12})`}>
-              <rect x={-14} y={-210} width={28} height={210} fill="#5c3a1e" stroke="#2a190c" strokeWidth={4} />
-              <circle cx={-38} cy={-215} r={68} fill="#2e6b34" stroke="#183d1c" strokeWidth={4} />
-              <circle cx={38} cy={-210} r={64} fill="#367a38" stroke="#183d1c" strokeWidth={4} />
-              <circle cx={0} cy={-262} r={76} fill="#3e8a3c" stroke="#183d1c" strokeWidth={4} />
-              {/* Golden nutmeg fruits glowing in canopy */}
-              <circle cx={-26} cy={-240} r={10} fill="#E8B838" stroke={INK} strokeWidth={2.5} />
-              <circle cx={28} cy={-224} r={10} fill="#E8B838" stroke={INK} strokeWidth={2.5} />
-              <circle cx={4} cy={-278} r={9} fill="#E8B838" stroke={INK} strokeWidth={2.5} />
+        {/* === BATTLEFIELD (1609 BANDA COASTAL BASTION OVER 3D FIERY-DUSK VOLCANO) === */}
+        {env === "battlefield" && (
+          <g>
+            {/* Silhouetted 17th-century volcanic-stone Fort Nassau coastal wall & palisade */}
+            <g transform={`translate(${W * 0.5 + mid * 0.45} ${groundY + 6})`} fill="#3b261c" stroke="#1c110c" strokeWidth={4}>
+              <rect x={-560} y={-112} width={340} height={112} />
+              <rect x={220} y={-112} width={340} height={112} />
+              {/* Stone battlements / crenellations */}
+              {[-540, -470, -400, -330, -260, 240, 310, 380, 450, 520].map((bx) => (
+                <rect key={bx} x={bx} y={-140} width={44} height={28} />
+              ))}
+              {/* Central bastion arch */}
+              <path d="M -220 0 L -220 -158 L -110 -158 L -110 0 Z" />
+              <path d="M 110 0 L 110 -158 L 220 -158 L 220 0 Z" />
             </g>
-          ))}
-        </g>
-      )}
+            {/* Billowing battle smoke plumes */}
+            {[0, 1, 2, 3].map((i) => {
+              const sx = W * (0.14 + i * 0.24) + mid * 0.8;
+              const sy = H * 0.52 - ((t * 24 + i * 38) % 100);
+              return <circle key={i} cx={sx} cy={sy} r={95 + (i % 2) * 35} fill="#4f4038" opacity={0.38} filter="url(#farBlur)" />;
+            })}
+            {/* Rising glowing embers */}
+            {Array.from({ length: 20 }).map((_, i) => (
+              <circle
+                key={i}
+                cx={(i * 151 + t * 68) % W}
+                cy={groundY + 60 - ((t * 78 + i * 67) % (H * 0.58))}
+                r={2.5 + (i % 4)}
+                fill="#ffae34"
+                opacity={0.82}
+              />
+            ))}
+          </g>
+        )}
 
-      {/* === 1664 COLONIAL NEW AMSTERDAM HARBOUR === */}
-      {env === "manhattan_colonial" && (
-        <g>
-          <rect x={0} y={H * 0.50} width={W} height={groundY - H * 0.50} fill="#467a99" />
-          {/* Dutch stepped-gable houses + rotating windmill */}
-          {[140, 310, 480, 780, 940].map((hx, i) => (
-            <g key={i} transform={`translate(${hx + far * 0.8} ${groundY})`} stroke="#2b1c10" strokeWidth={4}>
-              <rect x={-56} y={-190 - (i % 2) * 35} width={112} height={190 + (i % 2) * 35} fill={i % 2 ? "#b85c38" : "#d8c39a"} />
-              <polygon points={`-62,${-190 - (i % 2) * 35} 0,${-260 - (i % 2) * 35} 62,${-190 - (i % 2) * 35}`} fill="#7a321c" />
-              <rect x={-20} y={-120} width={40} height={44} fill="#f4df9a" />
+        {/* === HOORN TOWN SQUARE, NETHERLANDS (PRO 2.5D MULTI-PLANE PARALLAX + VOLUMETRIC LIGHT RAYS) === */}
+        {isHoorn && (
+          <g>
+            {/* Distant Hoorn church steeple & canal rooftops (far plane) */}
+            <g transform={`translate(${far * 0.7} ${groundY})`} fill="#54606e" opacity={0.55}>
+              <rect x={360} y={-240} width={110} height={240} />
+              <polygon points="400,-240 415,-390 430,-240" />
+              <rect x={600} y={-215} width={120} height={215} />
+              <polygon points="600,-215 660,-280 720,-215" />
             </g>
-          ))}
-          {/* Iconic Dutch wooden windmill */}
-          <g transform={`translate(${W * 0.62 + far} ${groundY})`}>
-            <polygon points="-44,0 -24,-250 24,-250 44,0" fill="#8f623a" stroke="#2b1c10" strokeWidth={4} />
-            <g transform={`translate(0 -220) rotate(${t * 32})`} stroke="#2b1c10" strokeWidth={5}>
-              {[0, 90, 180, 270].map((a) => (
-                <g key={a} transform={`rotate(${a})`}>
-                  <line x1={0} y1={0} x2={0} y2={-120} />
-                  <rect x={4} y={-114} width={22} height={74} fill="#efe4c8" opacity={0.9} strokeWidth={3} />
+            {/* Volumetric diagonal Northern European light shafts framing the statue */}
+            <polygon points={`660,0 910,0 590,${groundY} 310,${groundY}`} fill="url(#hoornRay)" />
+            <polygon points={`320,0 520,0 240,${groundY} 60,${groundY}`} fill="url(#hoornRay)" opacity={0.55} />
+            {/* Mid-far 17th-century Dutch brick stepped-gable houses of Hoorn */}
+            {[
+              [82, 335, 178, "#8c3d2a"],
+              [268, 405, 168, "#c9a774"],
+              [812, 395, 170, "#9b4730"],
+              [998, 325, 182, "#b58e60"],
+            ].map(([hx, hh, hw, col], i) => (
+              <g key={i} transform={`translate(${Number(hx) + mid * 0.35} ${groundY})`} stroke="#281c14" strokeWidth={4}>
+                <rect x={-Number(hw) / 2} y={-Number(hh)} width={Number(hw)} height={Number(hh)} fill={String(col)} />
+                {/* Subtle brick cornice bands */}
+                <line x1={-Number(hw) / 2} y1={-Number(hh) + 125} x2={Number(hw) / 2} y2={-Number(hh) + 125} stroke="#e8dcc0" strokeWidth={5} opacity={0.7} />
+                <polygon
+                  points={`${-Number(hw) / 2},${-Number(hh)} ${-Number(hw) / 2 + 24},${-Number(hh) - 44} ${Number(hw) / 2 - 24},${-Number(hh) - 44} ${Number(hw) / 2},${-Number(hh)}`}
+                  fill="#562519"
+                />
+                <rect x={-28} y={-Number(hh) - 76} width={56} height={34} fill={String(col)} />
+                {/* Warm mullioned Dutch windows */}
+                {[-36, 36].map((wx) =>
+                  [-Number(hh) + 52, -Number(hh) + 168].map((wy, j) => (
+                    <g key={`${wx}_${j}`}>
+                      <rect x={wx - 17} y={wy} width={34} height={66} rx={3} fill={j === 1 ? "#f7df99" : "#dce4ea"} strokeWidth={3} />
+                      <line x1={wx} y1={wy} x2={wx} y2={wy + 66} stroke="#281c14" strokeWidth={2.5} />
+                      <line x1={wx - 17} y1={wy + 33} x2={wx + 17} y2={wy + 33} stroke="#281c14" strokeWidth={2.5} />
+                    </g>
+                  ))
+                )}
+              </g>
+            ))}
+            {/* Historic iron Dutch street lanterns flanking plaza */}
+            {[355, 725].map((lx, i) => (
+              <g key={i} transform={`translate(${lx + mid * 0.55} ${groundY})`}>
+                <rect x={-5} y={-230} width={10} height={230} fill="#25292d" />
+                <circle cx={0} cy={-246} r={34} fill="#ffe49c" opacity={0.25} />
+                <polygon points="-14,-228 14,-228 18,-256 -18,-256" fill="#ffebad" stroke="#1e2226" strokeWidth={3} />
+                <polygon points="-20,-256 0,-272 20,-256" fill="#1e2226" />
+              </g>
+            ))}
+            {/* Central Monumental Stone Pedestal & Bronze Statue of Jan Pieterszoon Coen (Roode Steen, Hoorn) */}
+            <g transform={`translate(${W * 0.5 + near * 0.12} ${groundY + 14})`} stroke="#1a1c1e" strokeWidth={4.5} strokeLinejoin="round">
+              <circle cx={0} cy={-385} r={215} fill="#fff6da" opacity={0.22} stroke="none" />
+              {/* Stepped granite plinth with beveled moldings */}
+              <rect x={-132} y={-24} width={264} height={24} rx={4} fill="#767066" />
+              <rect x={-114} y={-50} width={228} height={26} rx={4} fill="#8a8478" />
+              <rect x={-86} y={-250} width={172} height={200} rx={4} fill="#a39c8e" />
+              <rect x={-86} y={-250} width={28} height={200} fill="#bab3a4" stroke="none" opacity={0.55} />
+              <rect x={-100} y={-268} width={200} height={22} rx={3} fill="#bcb5a6" />
+              {/* Engraved bronze plaque */}
+              <rect x={-64} y={-198} width={128} height={96} rx={4} fill="#4d483f" stroke="#2c2924" strokeWidth={3} />
+              <text y={-154} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={26} fill="#efe4c6" stroke="none">
+                J.P. COEN
+              </text>
+              <text y={-122} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={700} fontSize={18} fill="#d4c7a6" stroke="none">
+                HOORN · 1893
+              </text>
+              {/* Sculpted bronze statue with subtle verdigris rim highlight */}
+              <path d="M -42 -268 L -36 -414 L 36 -414 L 48 -268 Z" fill="#2f463d" />
+              <path d="M -36 -400 L -62 -324 L -42 -314 L -22 -372 Z" fill="#253931" />
+              <path d="M 36 -400 L 68 -354 L 56 -340 L 26 -376 Z" fill="#253931" />
+              <path d="M -30 -408 L -24 -276" fill="none" stroke="#5b8473" strokeWidth={5} opacity={0.5} />
+              <circle cx={0} cy={-440} r={26} fill="#2f463d" />
+              <rect x={-36} y={-462} width={72} height={11} rx={3} fill="#20312a" />
+              <rect x={-22} y={-492} width={44} height={32} rx={3} fill="#20312a" />
+            </g>
+            {/* Subtle drifting Northern European breeze leaves/motes */}
+            {Array.from({ length: 12 }).map((_, i) => (
+              <ellipse
+                key={i}
+                cx={(i * 193 + t * 52) % W}
+                cy={240 + ((i * 127 + t * 34) % (groundY - 120))}
+                rx={7}
+                ry={3.5}
+                transform={`rotate(${t * 50 + i * 35} ${(i * 193 + t * 52) % W} ${240 + ((i * 127 + t * 34) % (groundY - 120))})`}
+                fill="#b86b35"
+                opacity={0.55}
+              />
+            ))}
+          </g>
+        )}
+
+        {/* === 17TH-CENTURY VOC / BREDA CHAMBER (PRO 2.5D DEPTH + SWAYING CHANDELIER + DUST MOTES) === */}
+        {isTreatyHall && (
+          <g>
+            <rect x={0} y={0} width={W} height={groundY} fill="#462e1b" />
+            {/* Dark oak vaulted ceiling beam */}
+            <rect x={0} y={0} width={W} height={130} fill="#2c1b0e" />
+            <line x1={0} y1={130} x2={W} y2={130} stroke="#c89a32" strokeWidth={6} opacity={0.7} />
+            {/* Tall Dutch leaded arched windows */}
+            {[210, 540, 870].map((wx, i) => (
+              <g key={i} transform={`translate(${wx + far * 0.4} 0)`}>
+                <path d={`M -92 ${groundY - 135} L -92 225 Q 0 115 92 225 L 92 ${groundY - 135} Z`} fill="#ead9a6" stroke="#28170c" strokeWidth={8} />
+                <line x1={0} y1={145} x2={0} y2={groundY - 135} stroke="#28170c" strokeWidth={5} />
+                <line x1={-92} y1={345} x2={92} y2={345} stroke="#28170c" strokeWidth={5} />
+                <line x1={-92} y1={525} x2={92} y2={525} stroke="#28170c" strokeWidth={5} />
+              </g>
+            ))}
+            {/* Oak wainscotting */}
+            <rect x={0} y={groundY - 145} width={W} height={145} fill="#382212" stroke="#211208" strokeWidth={6} />
+            {/* Framed antique Maluku chart */}
+            <g transform={`translate(${W / 2 + mid * 0.2} 360)`}>
+              <rect x={-195} y={-120} width={390} height={240} rx={6} fill="#dac596" stroke="#c89a32" strokeWidth={11} />
+              <path d="M -145 10 Q 0 -75 145 10" fill="none" stroke="#8a3228" strokeWidth={5} strokeDasharray="10 8" />
+              <circle cx={-125} cy={-62} r={22} fill="none" stroke="#6c5230" strokeWidth={3} />
+            </g>
+            {/* Swaying ornate 17th-century brass Dutch chandelier */}
+            <g transform={`translate(${W / 2} 130) rotate(${Math.sin(t * 1.1) * 1.8})`}>
+              <line x1={0} y1={0} x2={0} y2={92} stroke="#b88c2c" strokeWidth={6} />
+              <path d="M -95 92 Q 0 118 95 92" fill="none" stroke="#d8a838" strokeWidth={6} />
+              {[-95, 0, 95].map((cx) => (
+                <g key={cx} transform={`translate(${cx} 92)`}>
+                  <circle cx={0} cy={-16} r={28} fill="#ffdf7a" opacity={0.22} />
+                  <rect x={-5} y={-16} width={10} height={18} fill="#fff6d6" />
+                  <path d="M 0 -28 Q 6 -20 0 -14 Q -6 -20 0 -28 Z" fill="#ffbe3b" />
                 </g>
               ))}
-              <circle r={12} fill="#4a2e16" />
             </g>
-          </g>
-        </g>
-      )}
-
-      {/* === MODERN MANHATTAN / NEW YORK FINANCIAL SKYLINE === */}
-      {env === "manhattan_modern" && (
-        <g>
-          {/* Glowing twilight golden horizon */}
-          <rect x={0} y={H * 0.42} width={W} height={groundY - H * 0.42} fill="#e88a4c" opacity={0.35} />
-          {/* Distant towering skyscrapers */}
-          {[
-            [70, 320, 95], [175, 440, 105], [290, 560, 110], [420, 480, 95],
-            [530, 660, 115], [660, 510, 100], [775, 420, 105], [895, 350, 110],
-          ].map(([bx, bh, bw], i) => (
-            <g key={i} transform={`translate(${bx + far * 0.5} ${groundY})`}>
-              <rect x={0} y={-bh} width={bw} height={bh} fill={i % 2 ? "#1e2f4d" : "#263c60"} stroke="#0e1726" strokeWidth={4} />
-              {i === 4 && <line x1={bw / 2} y1={-bh} x2={bw / 2} y2={-bh - 110} stroke="#ffe89e" strokeWidth={6} />}
-              {i === 2 && <polygon points={`0,${-bh} ${bw / 2},${-bh - 68} ${bw},${-bh}`} fill="#324f7a" stroke="#0e1726" strokeWidth={4} />}
-              {/* Sparkling skyscraper lights */}
-              {Array.from({ length: Math.floor(bh / 42) }).map((_, r) =>
-                [14, 38, 62].map((cx, c) => (
-                  <rect
-                    key={`${r}_${c}`}
-                    x={cx}
-                    y={-bh + 24 + r * 36}
-                    width={14}
-                    height={16}
-                    fill="#ffe88a"
-                    opacity={((i * 7 + r * 3 + c) % 4 === 0) ? 0.2 : 0.88}
-                  />
-                ))
-              )}
-            </g>
-          ))}
-        </g>
-      )}
-
-      {/* === SOMBER DARK BANDA (FINAL HAUNTING HOOK) === */}
-      {env === "dark_banda" && (
-        <g>
-          {/* Heavy brooding volcanic mountain silhouette */}
-          <path d={`M -60 ${groundY} L ${W * 0.45 + far} ${H * 0.28} L ${W * 0.55 + far} ${H * 0.28} L ${W + 80} ${groundY} Z`} fill="#1c2630" opacity={0.85} />
-          {/* Slow brooding dark clouds */}
-          {[0, 1, 2, 3].map((i) => (
-            <ellipse key={i} cx={((i * 340 + t * 14) % (W + 300)) - 150} cy={220 + (i % 2) * 90} rx={210} ry={62} fill="#121a24" opacity={0.62} filter="url(#farBlur)" />
-          ))}
-          {/* Subtle falling tropical storm rain streaks */}
-          {Array.from({ length: 24 }).map((_, i) => {
-            const rx = ((i * 137 + t * 40) % W);
-            const ry = ((i * 193 + t * 320) % groundY);
-            return <line key={i} x1={rx} y1={ry} x2={rx - 14} y2={ry + 44} stroke="#9ab4c8" strokeOpacity={0.28} strokeWidth={2.5} />;
-          })}
-        </g>
-      )}
-
-      {/* === BANDA COUNCIL PAVILION (BALAI ORANG KAYA) === */}
-      {env === "banda_council" && (
-        <g>
-          {/* Turquoise Banda harbour with distant volcanic island & sailing merchant junks */}
-          <rect x={0} y={H * 0.44} width={W} height={groundY - H * 0.44} fill="#31829b" />
-          <path d={`M ${W * 0.08 + far} ${H * 0.52} L ${W * 0.34 + far} ${H * 0.27} L ${W * 0.62 + far} ${H * 0.52} Z`} fill="#366654" opacity={0.72} />
-          {/* Distant anchored spice trading ships */}
-          {[W * 0.22, W * 0.78].map((sx, i) => (
-            <g key={i} transform={`translate(${sx + far * 1.1} ${H * 0.50})`} opacity={0.78}>
-              <path d="M -38 0 L -24 14 L 28 14 L 38 -2 Z" fill="#5e3a1e" />
-              <path d="M -4 -48 L 28 -12 L -4 -8 Z" fill="#f3e6c4" stroke="#3b2614" strokeWidth={2} />
-            </g>
-          ))}
-          {/* Open-air carved Maluku wooden pavilion roof + pillars */}
-          <path d={`M 0 0 L ${W} 0 L ${W} ${H * 0.16} Q ${W * 0.5} ${H * 0.21} 0 ${H * 0.16} Z`} fill="#59351a" stroke="#291609" strokeWidth={5} />
-          <path d={`M 0 ${H * 0.16} Q ${W * 0.5} ${H * 0.21} ${W} ${H * 0.16}`} fill="none" stroke="#E8B838" strokeWidth={7} />
-          {[110, W - 110].map((px, i) => (
-            <g key={i} transform={`translate(${px} 0)`}>
-              <rect x={-28} y={H * 0.15} width={56} height={groundY - H * 0.15} fill="#6c4020" stroke="#2c1709" strokeWidth={4} />
-              <rect x={-36} y={H * 0.18} width={72} height={20} rx={4} fill="#D8A63A" stroke="#2c1709" strokeWidth={3} />
-            </g>
-          ))}
-          {/* Warm tropical sunbeams */}
-          <polygon points={`220,${H * 0.17} 440,${H * 0.17} 620,${groundY} 320,${groundY}`} fill="url(#sunbeam)" />
-        </g>
-      )}
-
-      {/* === BANDA MOUNTAIN REFUGE (GUNUNG API / MISTY SLOPES) === */}
-      {env === "banda_mountain" && (
-        <g>
-          {/* Misty volcanic ridges */}
-          <path d={`M -80 ${groundY} L ${W * 0.25 + far} ${H * 0.27} L ${W * 0.62 + far} ${groundY} Z`} fill="#2c3a44" opacity={0.85} />
-          <path d={`M ${W * 0.35 + far} ${groundY} L ${W * 0.78 + far} ${H * 0.21} L ${W + 120} ${groundY} Z`} fill="#202e36" opacity={0.92} />
-          {/* Drifting mountain mist bands */}
-          {[0, 1, 2].map((i) => (
-            <ellipse
-              key={i}
-              cx={((i * 420 + t * 18) % (W + 380)) - 190}
-              cy={H * (0.36 + i * 0.08)}
-              rx={260}
-              ry={44}
-              fill="#b8c6d0"
-              opacity={0.22}
-              filter="url(#farBlur)"
-            />
-          ))}
-          {/* Dark silhouetted hillside trees */}
-          {[90, 290, 790, 980].map((tx, i) => (
-            <g key={i} transform={`translate(${tx + mid * 0.4} ${groundY + 12})`} fill="#192822">
-              <rect x={-12} y={-170} width={24} height={170} />
-              <circle cx={0} cy={-195} r={66} />
-              <circle cx={-34} cy={-165} r={48} />
-              <circle cx={34} cy={-160} r={46} />
-            </g>
-          ))}
-        </g>
-      )}
-
-      {/* === HOORN TOWN SQUARE, NETHERLANDS (COEN STATUE DEBATE) === */}
-      {env === "hoorn_square" && (
-        <g>
-          {/* Historic 17th-century Dutch brick stepped-gable houses of Hoorn */}
-          {[
-            [90, 320, 170, "#8f3f2c"],
-            [270, 380, 160, "#c6a472"],
-            [810, 370, 165, "#9c4b32"],
-            [990, 310, 175, "#b38c5e"],
-          ].map(([hx, hh, hw, col], i) => (
-            <g key={i} transform={`translate(${Number(hx) + far * 0.4} ${groundY})`} stroke="#2b1e16" strokeWidth={4}>
-              <rect x={-Number(hw) / 2} y={-Number(hh)} width={Number(hw)} height={Number(hh)} fill={String(col)} />
-              {/* Dutch stepped gable roof */}
-              <polygon
-                points={`${-Number(hw) / 2},${-Number(hh)} ${-Number(hw) / 2 + 24},${-Number(hh) - 42} ${Number(hw) / 2 - 24},${-Number(hh) - 42} ${Number(hw) / 2},${-Number(hh)}`}
-                fill="#5c281c"
+            {/* Warm volumetric sunbeams + golden dust motes */}
+            <polygon points={`130,220 310,220 490,${groundY} 220,${groundY}`} fill="url(#sunbeam)" />
+            <polygon points={`760,220 940,220 1060,${groundY} 800,${groundY}`} fill="url(#sunbeam)" />
+            {Array.from({ length: 14 }).map((_, i) => (
+              <circle
+                key={i}
+                cx={((i * 197 + t * 18) % W)}
+                cy={240 + ((i * 113 + Math.sin(t * 1.2 + i) * 24) % (groundY - 260))}
+                r={2.5 + (i % 3)}
+                fill="#fff2b5"
+                opacity={0.45 + 0.3 * Math.sin(t * 2.5 + i)}
               />
-              <rect x={-28} y={-Number(hh) - 72} width={56} height={32} fill={String(col)} />
-              {/* Tall arched Dutch windows */}
-              {[-34, 34].map((wx) =>
-                [-Number(hh) + 60, -Number(hh) + 170].map((wy, j) => (
-                  <rect key={`${wx}_${j}`} x={wx - 16} y={wy} width={32} height={64} rx={3} fill="#e6dcc0" strokeWidth={3} />
-                ))
-              )}
-            </g>
-          ))}
-          {/* Central Monumental Stone Pedestal & Bronze Statue of Jan Pieterszoon Coen (Roode Steen, Hoorn) */}
-          <g transform={`translate(${W * 0.5} ${groundY + 12})`} stroke="#1a1c1e" strokeWidth={4.5} strokeLinejoin="round">
-            {/* Soft dramatic backlight halo behind statue */}
-            <circle cx={0} cy={-380} r={190} fill="#fff4d2" opacity={0.18} stroke="none" />
-            {/* Stepped stone plinth */}
-            <rect x={-120} y={-40} width={240} height={40} rx={4} fill="#8a8478" />
-            <rect x={-86} y={-245} width={172} height={205} rx={4} fill="#a39c8e" />
-            <rect x={-98} y={-262} width={196} height={22} rx={3} fill="#b8b1a3" />
-            {/* Engraved plaque on pedestal */}
-            <rect x={-64} y={-196} width={128} height={96} rx={4} fill="#5e594f" stroke="#2c2924" strokeWidth={3} />
-            <text y={-152} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={26} fill="#efe4c6" stroke="none">
-              J.P. COEN
-            </text>
-            <text y={-120} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={700} fontSize={18} fill="#d4c7a6" stroke="none">
-              HOORN
-            </text>
-            {/* Bronze historical statue silhouette */}
-            <path d="M -42 -262 L -36 -408 L 36 -408 L 48 -262 Z" fill="#32483f" />
-            <path d="M -36 -394 L -62 -320 L -42 -310 L -22 -368 Z" fill="#293c34" />
-            <path d="M 36 -394 L 68 -350 L 56 -336 L 26 -372 Z" fill="#293c34" />
-            <circle cx={0} cy={-434} r={26} fill="#32483f" />
-            {/* Tall Dutch regent hat on bronze statue */}
-            <rect x={-36} y={-456} width={72} height={11} rx={3} fill="#23342d" />
-            <rect x={-22} y={-486} width={44} height={32} rx={3} fill="#23342d" />
+            ))}
           </g>
-        </g>
-      )}
+        )}
 
-      {/* === OTHER EXTERIORS === */}
-      {!interior && env !== "forest" && env !== "battlefield" && env !== "banda_island" && env !== "banda_council" && env !== "banda_mountain" && env !== "hoorn_square" && env !== "manhattan_colonial" && env !== "manhattan_modern" && env !== "dark_banda" && (
-        <g filter="url(#soft)">
-          {env === "sea" || env === "beach" ? (
-            <rect x={0} y={H * 0.5} width={W} height={H * 0.2} fill={p.far} />
-          ) : (
-            <path
-              d={`M ${(far % 400) - 400} ${H * 0.52} ${Array.from({ length: 8 })
-                .map((_, i) => `Q ${(far % 400) - 400 + i * 300 + 150} ${H * (0.4 + (i % 2) * 0.05)} ${(far % 400) - 400 + (i + 1) * 300} ${H * 0.52}`)
-                .join(" ")} L ${W + 400} ${H} L -400 ${H} Z`}
-              fill={p.far}
-            />
-          )}
-        </g>
-      )}
+        {/* === JAVANESE PENDOPO / SINGASARI PALACE === */}
+        {isJavaneseHall && (
+          <g>
+            <rect x={0} y={H * 0.18} width={W} height={groundY - H * 0.18} fill="#79a86b" opacity={0.32} />
+            <path d={`M -40 ${groundY} L ${W * 0.28 + far} ${H * 0.34} L ${W * 0.62 + far} ${groundY} Z`} fill="#49684c" opacity={0.35} filter="url(#farBlur)" />
+            <rect x={0} y={0} width={W} height={H * 0.19} fill="#462512" />
+            <path d={`M 0 ${H * 0.19} L ${W} ${H * 0.19}`} stroke="#D8A63A" strokeWidth={10} />
+            {[140, 440, 740, 1020].map((px, i) => (
+              <g key={i} transform={`translate(${px + far * 0.6} 0)`}>
+                <rect x={-34} y={H * 0.19} width={68} height={groundY - H * 0.19} fill="#5C3218" stroke="#2A150A" strokeWidth={4} />
+                <rect x={-42} y={H * 0.21} width={84} height={24} rx={5} fill="#D8A63A" stroke="#2A150A" strokeWidth={3} />
+              </g>
+            ))}
+            <polygon points={`180,${H * 0.19} 360,${H * 0.19} 580,${groundY} 320,${groundY}`} fill="url(#sunbeam)" />
+          </g>
+        )}
 
-      {/* === GROUND PLANE === */}
-      <path d={`M 0 ${groundY} Q ${W / 2} ${groundY - 22} ${W} ${groundY} L ${W} ${H} L 0 ${H} Z`} fill="url(#grd)" />
-      {/* Ground line rim highlight */}
-      <path d={`M 0 ${groundY} Q ${W / 2} ${groundY - 22} ${W} ${groundY}`} fill="none" stroke="#000" strokeOpacity={0.28} strokeWidth={5} />
+        {/* === YUAN IMPERIAL HALL === */}
+        {isYuanHall && (
+          <g>
+            <rect x={0} y={0} width={W} height={groundY} fill="#5C1317" />
+            <circle cx={W * 0.5} cy={H * 0.45} r={250} fill="#8C1D22" stroke="#E8B838" strokeWidth={12} />
+            {[120, W - 120].map((px, i) => (
+              <rect key={i} x={px - 48} y={0} width={96} height={groundY} fill="#9C1C22" stroke="#2C080A" strokeWidth={5} />
+            ))}
+          </g>
+        )}
 
-      {/* Palace tiled floor perspective + red carpet */}
-      {(isJavaneseHall || isYuanHall || env === "throne") && (
-        <g>
-          {/* Perspective floor tiles */}
-          {[-2, -1, 0, 1, 2].map((k) => (
-            <line key={k} x1={W / 2 + k * 140} y1={groundY} x2={W / 2 + k * 340} y2={H} stroke="#000" strokeOpacity={0.14} strokeWidth={3} />
-          ))}
-          {[0.25, 0.55, 0.85].map((u) => (
-            <line key={u} x1={0} y1={groundY + (H - groundY) * u} x2={W} y2={groundY + (H - groundY) * u} stroke="#000" strokeOpacity={0.14} strokeWidth={3} />
-          ))}
-          {/* Royal woven runner carpet */}
-          <polygon points={`${W * 0.36},${groundY} ${W * 0.64},${groundY} ${W * 0.76},${H} ${W * 0.24},${H}`} fill={isYuanHall ? "#8F181E" : "#9E2428"} opacity={0.82} />
-          <polygon points={`${W * 0.375},${groundY} ${W * 0.625},${groundY} ${W * 0.735},${H} ${W * 0.265},${H}`} fill="none" stroke="#E8B838" strokeWidth={5} opacity={0.85} />
-        </g>
-      )}
+        {/* === FOREST (OVER 3D TROPICAL VOLCANO) === */}
+        {env === "forest" && (
+          <g>
+            <polygon points={`140,0 320,0 560,${groundY} 280,${groundY}`} fill="url(#sunbeam)" />
+            <NutmegTree x={110 + mid * 0.6} y={groundY + 16} scale={1.08} t={t} seed={9} />
+            <NutmegTree x={970 + mid * 0.6} y={groundY + 14} scale={1.05} t={t} seed={10} />
+          </g>
+        )}
 
-      {/* Foreground foliage silhouettes for forest (depth framing!) */}
-      {env === "forest" && (
-        <g transform={`translate(${fg * 0.25} 0)`} fill="#1f421a" opacity={0.78}>
-          <ellipse cx={60} cy={H - 20} rx={150} ry={95} />
-          <ellipse cx={W - 60} cy={H - 15} rx={165} ry={100} />
-          <ellipse cx={180} cy={H + 10} rx={120} ry={75} fill="#295222" />
-          <ellipse cx={W - 190} cy={H + 10} rx={130} ry={75} fill="#295222" />
-        </g>
-      )}
+        {/* === COLONIAL / MODERN MANHATTAN === */}
+        {env === "manhattan_colonial" && (
+          <g>
+            <rect x={0} y={H * 0.50} width={W} height={groundY - H * 0.50} fill="#467a99" />
+            {[140, 310, 480, 780, 940].map((hx, i) => (
+              <g key={i} transform={`translate(${hx + far * 0.8} ${groundY})`} stroke="#2b1c10" strokeWidth={4}>
+                <rect x={-56} y={-190 - (i % 2) * 35} width={112} height={190 + (i % 2) * 35} fill={i % 2 ? "#b85c38" : "#d8c39a"} />
+                <polygon points={`-62,${-190 - (i % 2) * 35} 0,${-260 - (i % 2) * 35} 62,${-190 - (i % 2) * 35}`} fill="#7a321c" />
+              </g>
+            ))}
+          </g>
+        )}
 
-      {/* Atmospheric vignette + vintage border */}
-      <rect width={W} height={H} fill="url(#sceneVignette)" pointerEvents="none" />
-      <rect x={18} y={18} width={W - 36} height={H - 36} fill="none" stroke="#EFE2BE" strokeOpacity={0.22} strokeWidth={2.5} rx={6} />
-    </svg>
+        {env === "manhattan_modern" && (
+          <g>
+            <rect x={0} y={H * 0.42} width={W} height={groundY - H * 0.42} fill="#e88a4c" opacity={0.35} />
+            {[
+              [70, 320, 95], [175, 440, 105], [290, 560, 110], [420, 480, 95],
+              [530, 660, 115], [660, 510, 100], [775, 420, 105], [895, 350, 110],
+            ].map(([bx, bh, bw], i) => (
+              <rect key={i} x={bx + far * 0.5} y={groundY - bh} width={bw} height={bh} fill={i % 2 ? "#1e2f4d" : "#263c60"} stroke="#0e1726" strokeWidth={4} />
+            ))}
+          </g>
+        )}
+
+        {/* === GROUND PLANE WITH ORGANIC SHORELINE / ARCHITECTURE PERSPECTIVE === */}
+        <path d={`M 0 ${groundY} Q ${W / 2} ${groundY - 22} ${W} ${groundY} L ${W} ${H} L 0 ${H} Z`} fill="url(#grd)" />
+        <path d={`M 0 ${groundY} Q ${W / 2} ${groundY - 22} ${W} ${groundY}`} fill="none" stroke="#000" strokeOpacity={0.30} strokeWidth={5} />
+
+        {/* Perspective wooden deck / cobblestone / oak floor lines */}
+        {(env === "banda_council" || isTreatyHall || isHoorn || isJavaneseHall || isYuanHall) && (
+          <g>
+            {[-3, -2, -1, 0, 1, 2, 3].map((k) => (
+              <line
+                key={k}
+                x1={W / 2 + k * 125 + near * 0.15}
+                y1={groundY}
+                x2={W / 2 + k * 330 + fg * 0.15}
+                y2={H}
+                stroke="#000"
+                strokeOpacity={isHoorn ? 0.16 : 0.18}
+                strokeWidth={3}
+              />
+            ))}
+            {[0.18, 0.38, 0.62, 0.86].map((u) => (
+              <line
+                key={u}
+                x1={0}
+                y1={groundY + (H - groundY) * u}
+                x2={W}
+                y2={groundY + (H - groundY) * u}
+                stroke="#000"
+                strokeOpacity={0.14}
+                strokeWidth={3}
+              />
+            ))}
+          </g>
+        )}
+
+        {/* Coastal volcanic rocks & tropical grass micro-details on Banda exteriors */}
+        {(env === "banda_island" || env === "banda_mountain" || env === "dark_banda" || env === "forest") && (
+          <g transform={`translate(${near * 0.4} 0)`}>
+            {[110, 260, 790, 955].map((rx, i) => (
+              <g key={i} transform={`translate(${rx} ${groundY + 18 + (i % 2) * 16})`}>
+                <ellipse cx={0} cy={0} rx={36 + (i % 2) * 14} ry={14} fill={env === "dark_banda" ? "#1e2422" : "#565a4e"} stroke={INK} strokeWidth={3} />
+                <ellipse cx={-8} cy={-4} rx={16} ry={5} fill="#fff" opacity={0.12} />
+              </g>
+            ))}
+          </g>
+        )}
+
+        {/* === LAYER 5: FOREGROUND DEPTH-OF-FIELD BOKEH FOLIAGE (2.2x FAST PARALLAX!) === */}
+        {(env === "banda_island" || env === "banda_mountain" || env === "dark_banda" || env === "forest") && (
+          <g transform={`translate(${fg * 0.35} 0)`} filter="url(#fgBokeh)" opacity={0.78}>
+            <ellipse cx={24} cy={H - 18} rx={170} ry={95} fill={env === "dark_banda" || env === "banda_mountain" ? "#0d1612" : "#1a3b18"} />
+            <ellipse cx={W - 24} cy={H - 16} rx={175} ry={98} fill={env === "dark_banda" || env === "banda_mountain" ? "#0d1612" : "#1a3b18"} />
+            <ellipse cx={155} cy={H + 14} rx={125} ry={70} fill={env === "dark_banda" || env === "banda_mountain" ? "#13211a" : "#254f20"} />
+            <ellipse cx={W - 160} cy={H + 14} rx={130} ry={72} fill={env === "dark_banda" || env === "banda_mountain" ? "#13211a" : "#254f20"} />
+          </g>
+        )}
+
+        {/* Filmic atmospheric vignette + fine vintage documentary frame */}
+        <rect width={W} height={H} fill="url(#sceneVignette)" pointerEvents="none" />
+        <rect x={18} y={18} width={W - 36} height={H - 36} fill="none" stroke="#EFE2BE" strokeOpacity={0.24} strokeWidth={2.5} rx={6} />
+      </svg>
+    </div>
   );
 };

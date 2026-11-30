@@ -16,20 +16,23 @@ const serveUrl = await bundle({
   publicDir: path.resolve("public"),
 });
 
+const chromiumOptions = { gl: "swangle" };
+
 // 1. CastSheet
-const castComp = await selectComposition({ serveUrl, id: "CastSheet" });
+const castComp = await selectComposition({ serveUrl, id: "CastSheet", chromiumOptions });
 await renderStill({
   composition: castComp,
   serveUrl,
   frame: 0,
   output: path.resolve("out/cast.png"),
   imageFormat: "png",
+  chromiumOptions,
   timeoutInMilliseconds: 120000,
 });
 console.log("Rendered out/cast.png");
 
 // 2. Storyboard stills (1 per beat)
-const mapComp = await selectComposition({ serveUrl, id: "MapShort" });
+const mapComp = await selectComposition({ serveUrl, id: "MapShort", chromiumOptions });
 const beats = story.beats ?? [];
 for (let i = 0; i < beats.length; i++) {
   const b = beats[i];
@@ -43,7 +46,8 @@ for (let i = 0; i < beats.length; i++) {
     frame,
     output: outPath,
     imageFormat: "png",
-    scale: 0.5,
+    scale: 0.65,
+    chromiumOptions,
     timeoutInMilliseconds: 120000,
   });
   console.log(`Beat ${i + 1}/${beats.length} (t=${t.toFixed(2)}s, frame=${frame}) -> ${path.basename(outPath)}`);

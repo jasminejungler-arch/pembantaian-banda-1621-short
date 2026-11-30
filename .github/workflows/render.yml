@@ -113,9 +113,10 @@ jobs:
           pnpm exec remotion render src/index.ts MapShort out/pembantaian-banda-1621-pro.mp4 \
             --codec h264 \
             --crf 17 \
+            --gl swangle \
             --scale "${{ inputs.scale }}" \
             --concurrency "${{ inputs.concurrency }}" \
-            --timeout 180000
+            --timeout 240000
           mkdir -p out/qa
           ffmpeg -y -v error -i out/pembantaian-banda-1621-pro.mp4 -vf "fps=0.28,scale=270:480,tile=5x6" -frames:v 1 out/qa/qa_sheet.jpg || true
 
@@ -126,6 +127,12 @@ jobs:
           path: |
             out/cast.png
             out/storyboard/storyboard_sheet.png
+            out/storyboard/beat_04.png
+            out/storyboard/beat_08.png
+            out/storyboard/beat_14.png
+            out/storyboard/beat_16.png
+            out/storyboard/beat_22.png
+            out/storyboard/beat_23.png
             out/sfx_timeline.html
             out/pembantaian-banda-1621-pro.mp4
             out/qa/qa_sheet.jpg
