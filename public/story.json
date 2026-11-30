@@ -1,0 +1,1710 @@
+{
+  "title": "Pembantaian Banda 1621, Saat Perusahaan Dagang Menghapus Sebuah Bangsa",
+  "fps": 30,
+  "durationSec": 106.06,
+  "voice": "voice.mp3",
+  "voiceGain": 1.0,
+  "masterAudio": "master_audio.wav",
+  "basemap": "world_1600.geojson",
+  "showCaptions": true,
+  "cast": {
+    "orang_kaya": {
+      "name": "Orang Kaya Banda",
+      "costume": {
+        "skin": "#C68B59",
+        "coat": "#1F5E46",
+        "vest": "#8A2B24",
+        "sash": "#E8B838",
+        "hat": "turban",
+        "hatColor": "#9E2822",
+        "plume": "#E8B838",
+        "beard": "goatee",
+        "beardColor": "#261E18",
+        "collar": "kalung"
+      }
+    },
+    "trader_asia": {
+      "name": "Pedagang Nusantara & Asia",
+      "costume": {
+        "skin": "#D69E6A",
+        "coat": "#C47A24",
+        "vest": "#2C3E6B",
+        "sash": "#E8D290",
+        "hat": "turban",
+        "hatColor": "#2C3E6B",
+        "plume": "#E8B838",
+        "beard": "moustache",
+        "beardColor": "#2A1F18"
+      }
+    },
+    "verhoeff": {
+      "name": "Laksamana Pieter Verhoeff",
+      "costume": {
+        "skin": "#F4CEAC",
+        "coat": "#1C355E",
+        "vest": "#D45A1A",
+        "sash": "#E8B838",
+        "hat": "tricorne",
+        "hatColor": "#1B1E26",
+        "plume": "#D45A1A",
+        "beard": "goatee",
+        "beardColor": "#5C3A1E",
+        "collar": "ruff",
+        "epaulets": true
+      }
+    },
+    "coen": {
+      "name": "Jan Pieterszoon Coen",
+      "costume": {
+        "skin": "#F2C8A6",
+        "coat": "#1A1E28",
+        "vest": "#2B303E",
+        "sash": "#D45A1A",
+        "hat": "tophat",
+        "hatColor": "#14161D",
+        "beard": "goatee",
+        "beardColor": "#462A18",
+        "collar": "ruff",
+        "cape": "#2A1618"
+      }
+    },
+    "ronin": {
+      "name": "Tentara Bayaran Jepang",
+      "costume": {
+        "skin": "#F2CFA8",
+        "coat": "#26324A",
+        "vest": "#4A5872",
+        "belt": "#9E2424",
+        "hat": "none",
+        "hair": "bun",
+        "hairColor": "#18181A",
+        "beard": "none"
+      }
+    },
+    "perkenier": {
+      "name": "Pekebun Belanda (Perkenier)",
+      "costume": {
+        "skin": "#F2C8A6",
+        "coat": "#5C4730",
+        "vest": "#D6C49A",
+        "belt": "#2A1E14",
+        "hat": "tricorne",
+        "hatColor": "#3A2C1E",
+        "beard": "moustache",
+        "beardColor": "#6B4424",
+        "collar": "cravat"
+      }
+    }
+  },
+  "beats": [
+    {
+      "start": 0.0,
+      "end": 4.38,
+      "mode": "map",
+      "camera": {
+        "center": [
+          127.6,
+          -4.6
+        ],
+        "zoom": 7.0,
+        "drift": 0.03
+      },
+      "dateBadge": "1621 · KEPULAUAN BANDA",
+      "year": "1621",
+      "ambience": "ocean",
+      "highlights": [
+        {
+          "match": [
+            "Malaysian Islamic states"
+          ],
+          "fill": "#8A7A58"
+        }
+      ],
+      "pins": [
+        {
+          "at": [
+            129.9,
+            -4.52
+          ],
+          "icon": "nutmeg",
+          "label": "Kepulauan Banda",
+          "labelSide": "top",
+          "size": 1.0
+        }
+      ],
+      "characters": [
+        {
+          "id": "orang_kaya",
+          "at": [
+            121.6,
+            -8.2
+          ],
+          "pose": "sad",
+          "expr": "worried",
+          "face": "right",
+          "size": 1.0
+        }
+      ],
+      "callout": {
+        "text": "PENDUDUK LENYAP",
+        "at": [
+          129.9,
+          -4.52
+        ],
+        "dy": 240,
+        "t": 1.4
+      },
+      "note": "1621 Maluku kehilangan penduduk"
+    },
+    {
+      "start": 4.38,
+      "end": 7.84,
+      "mode": "scene",
+      "env": "dark_banda",
+      "dateBadge": "BUKAN BENCANA ALAM",
+      "ambience": "storm",
+      "props": [
+        {
+          "icon": "volcano",
+          "x": 0.22,
+          "y": 0.6,
+          "size": 0.82,
+          "t": 0.2
+        },
+        {
+          "icon": "cross",
+          "x": 0.22,
+          "y": 0.59,
+          "size": 0.5,
+          "t": 0.55
+        },
+        {
+          "icon": "mountain",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.82,
+          "t": 1.1
+        },
+        {
+          "icon": "cross",
+          "x": 0.5,
+          "y": 0.59,
+          "size": 0.5,
+          "t": 1.45
+        },
+        {
+          "icon": "plague",
+          "x": 0.78,
+          "y": 0.6,
+          "size": 0.82,
+          "t": 2.0
+        },
+        {
+          "icon": "cross",
+          "x": 0.78,
+          "y": 0.59,
+          "size": 0.5,
+          "t": 2.35
+        }
+      ],
+      "callout": {
+        "text": "BUKAN BENCANA ALAM",
+        "x": 0.5,
+        "y": 0.3,
+        "dy": 0,
+        "t": 0.5
+      },
+      "note": "Bukan gunung meletus, gempa, wabah"
+    },
+    {
+      "start": 7.84,
+      "end": 10.47,
+      "mode": "map",
+      "camera": {
+        "center": [
+          126.5,
+          -4.5
+        ],
+        "zoom": 5.6,
+        "drift": 0.04
+      },
+      "clearHighlights": true,
+      "dateBadge": "PERUSAHAAN DAGANG · VOC",
+      "ambience": "wind",
+      "props": [
+        {
+          "icon": "voc_crest",
+          "at": [
+            128.8,
+            -4.4
+          ],
+          "size": 1.85,
+          "t": 0.25
+        }
+      ],
+      "characters": [
+        {
+          "id": "coen",
+          "at": [
+            120.8,
+            -5.0
+          ],
+          "pose": "hold",
+          "expr": "smug",
+          "face": "right",
+          "hold": "flag",
+          "holdFlag": "voc",
+          "size": 1.05,
+          "enter": 0.4
+        }
+      ],
+      "callout": {
+        "text": "PERUSAHAAN DAGANG VOC",
+        "x": 0.5,
+        "y": 0.25,
+        "dy": 0,
+        "t": 0.4
+      },
+      "note": "Pelakunya perusahaan dagang VOC"
+    },
+    {
+      "start": 10.47,
+      "end": 14.37,
+      "mode": "scene",
+      "env": "banda_council",
+      "dateBadge": "MASALAH 1 · BANDA MERDEKA",
+      "ambience": "ocean",
+      "props": [
+        {
+          "icon": "crown",
+          "x": 0.72,
+          "y": 0.62,
+          "size": 0.85,
+          "t": 1.2
+        },
+        {
+          "icon": "cross",
+          "x": 0.72,
+          "y": 0.61,
+          "size": 0.52,
+          "t": 1.6
+        }
+      ],
+      "characters": [
+        {
+          "id": "orang_kaya",
+          "x": 0.3,
+          "y": 0.72,
+          "pose": "idle",
+          "expr": "smile",
+          "face": "right",
+          "hold": "nutmeg",
+          "bubble": {
+            "text": "BANDA MERDEKA",
+            "t": 0.35,
+            "style": "badge",
+            "dur": 2.8
+          }
+        }
+      ],
+      "note": "Banda merdeka tanpa raja"
+    },
+    {
+      "start": 14.37,
+      "end": 16.95,
+      "mode": "scene",
+      "env": "banda_council",
+      "dateBadge": "DEWAN ORANG KAYA",
+      "ambience": "ocean",
+      "props": [
+        {
+          "icon": "coins",
+          "x": 0.51,
+          "y": 0.68,
+          "size": 0.68,
+          "t": 0.5
+        }
+      ],
+      "characters": [
+        {
+          "id": "orang_kaya",
+          "x": 0.3,
+          "y": 0.72,
+          "pose": "give",
+          "expr": "smile",
+          "face": "right",
+          "hold": "nutmeg",
+          "bubble": {
+            "text": "ORANG KAYA",
+            "t": 0.3,
+            "style": "badge",
+            "dur": 2.4
+          }
+        },
+        {
+          "id": "trader_asia",
+          "x": 0.73,
+          "y": 0.72,
+          "pose": "hold",
+          "expr": "grin",
+          "face": "left",
+          "hold": "moneybag",
+          "enter": 0.35
+        }
+      ],
+      "note": "Dipimpin dewan orang kaya"
+    },
+    {
+      "start": 16.95,
+      "end": 22.33,
+      "mode": "map",
+      "camera": {
+        "center": [
+          107.0,
+          9.5
+        ],
+        "zoom": 2.15,
+        "drift": 0.03
+      },
+      "clearHighlights": true,
+      "dateBadge": "PERDAGANGAN BEBAS PALA",
+      "ambience": "ocean",
+      "highlights": [
+        {
+          "match": [
+            "Mughal Empire"
+          ],
+          "fill": "#2A7A58",
+          "label": "GUJARAT",
+          "labelAt": [
+            74.0,
+            26.5
+          ],
+          "labelSize": 32,
+          "flag": "gujarat"
+        },
+        {
+          "match": [
+            "Ming Chinese Empire"
+          ],
+          "fill": "#A63232",
+          "label": "TIONGKOK",
+          "labelAt": [
+            114.5,
+            32.5
+          ],
+          "labelSize": 34,
+          "flag": "ming"
+        }
+      ],
+      "pins": [
+        {
+          "at": [
+            129.9,
+            -4.52
+          ],
+          "icon": "nutmeg",
+          "label": "Banda",
+          "labelSide": "bottom",
+          "size": 0.92
+        },
+        {
+          "at": [
+            110.5,
+            -7.4
+          ],
+          "icon": "city",
+          "label": "Jawa",
+          "labelSide": "left",
+          "size": 0.72
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            111.5,
+            -7.2
+          ],
+          "to": [
+            129.4,
+            -4.6
+          ],
+          "kind": "ship",
+          "color": "#E8B838",
+          "sailFlag": "java_trade",
+          "t0": 0.4,
+          "t1": 2.4
+        },
+        {
+          "from": [
+            73.0,
+            19.5
+          ],
+          "to": [
+            129.2,
+            -4.5
+          ],
+          "via": [
+            97.0,
+            1.0
+          ],
+          "kind": "ship",
+          "color": "#44B57A",
+          "sailFlag": "gujarat",
+          "t0": 1.0,
+          "t1": 3.4
+        },
+        {
+          "from": [
+            117.0,
+            23.0
+          ],
+          "to": [
+            129.6,
+            -4.2
+          ],
+          "via": [
+            127.0,
+            10.0
+          ],
+          "kind": "ship",
+          "color": "#D94A4A",
+          "sailFlag": "ming",
+          "t0": 1.6,
+          "t1": 4.0
+        },
+        {
+          "from": [
+            66.0,
+            -9.0
+          ],
+          "to": [
+            129.4,
+            -5.0
+          ],
+          "via": [
+            98.0,
+            -15.5
+          ],
+          "kind": "ship",
+          "color": "#E06A4A",
+          "sailFlag": "england1660",
+          "t0": 2.2,
+          "t1": 4.8
+        }
+      ],
+      "note": "Jual pala ke Jawa, Gujarat, Tiongkok, Inggris"
+    },
+    {
+      "start": 22.33,
+      "end": 24.34,
+      "mode": "map",
+      "camera": {
+        "center": [
+          122.0,
+          -4.8
+        ],
+        "zoom": 4.8,
+        "drift": 0.04
+      },
+      "clearHighlights": true,
+      "dateBadge": "AMBISI MONOPOLI VOC",
+      "ambience": "ocean",
+      "pins": [
+        {
+          "at": [
+            129.9,
+            -4.52
+          ],
+          "icon": "nutmeg",
+          "label": "Banda",
+          "labelSide": "top",
+          "size": 0.98
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            109.5,
+            -6.2
+          ],
+          "to": [
+            128.6,
+            -4.6
+          ],
+          "kind": "ship",
+          "color": "#D45A1A",
+          "sailFlag": "voc",
+          "count": 2,
+          "t0": 0.15,
+          "t1": 1.8
+        }
+      ],
+      "characters": [
+        {
+          "id": "verhoeff",
+          "at": [
+            118.2,
+            -1.8
+          ],
+          "pose": "point",
+          "expr": "angry",
+          "face": "right",
+          "hold": "flag",
+          "holdFlag": "voc",
+          "bubble": {
+            "text": "HARUS MONOPOLI!",
+            "t": 0.25,
+            "style": "speech",
+            "dur": 1.8
+          }
+        }
+      ],
+      "note": "Bagi VOC ini masalah besar"
+    },
+    {
+      "start": 24.34,
+      "end": 30.42,
+      "mode": "scene",
+      "env": "banda_island",
+      "dateBadge": "KONTRAK MONOPOLI PAKSA",
+      "ambience": "jungle",
+      "props": [
+        {
+          "icon": "treaty",
+          "x": 0.51,
+          "y": 0.6,
+          "size": 0.72,
+          "t": 0.8
+        }
+      ],
+      "characters": [
+        {
+          "id": "verhoeff",
+          "x": 0.27,
+          "y": 0.72,
+          "pose": "give",
+          "expr": "angry",
+          "face": "right",
+          "hold": "scroll",
+          "bubble": {
+            "text": "JUAL KE VOC!",
+            "t": 0.4,
+            "style": "speech",
+            "dur": 3.4
+          }
+        },
+        {
+          "id": "orang_kaya",
+          "x": 0.74,
+          "y": 0.72,
+          "pose": "shock",
+          "expr": "worried",
+          "face": "left",
+          "hold": "nutmeg",
+          "poseAt": [
+            {
+              "t": 2.4,
+              "pose": "shrug",
+              "expr": "angry"
+            }
+          ]
+        }
+      ],
+      "note": "Kontrak monopoli sepihak VOC"
+    },
+    {
+      "start": 30.42,
+      "end": 33.4,
+      "mode": "map",
+      "camera": {
+        "center": [
+          128.4,
+          -4.4
+        ],
+        "zoom": 6.6,
+        "drift": 0.04
+      },
+      "clearHighlights": true,
+      "dateBadge": "PERDAGANGAN DIAM-DIAM",
+      "ambience": "ocean",
+      "pins": [
+        {
+          "at": [
+            129.9,
+            -4.52
+          ],
+          "icon": "nutmeg",
+          "label": "Banda",
+          "labelSide": "top",
+          "size": 0.98
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            129.9,
+            -4.52
+          ],
+          "to": [
+            125.0,
+            -7.2
+          ],
+          "kind": "ship",
+          "color": "#E8B838",
+          "sailFlag": "java_trade",
+          "t0": 0.2,
+          "t1": 2.3
+        },
+        {
+          "from": [
+            129.9,
+            -4.52
+          ],
+          "to": [
+            133.2,
+            -3.2
+          ],
+          "kind": "ship",
+          "color": "#E05A4A",
+          "sailFlag": "england1660",
+          "t0": 0.5,
+          "t1": 2.6
+        }
+      ],
+      "characters": [
+        {
+          "id": "orang_kaya",
+          "at": [
+            123.4,
+            -2.8
+          ],
+          "pose": "shrug",
+          "expr": "smug",
+          "face": "right",
+          "hold": "nutmeg",
+          "bubble": {
+            "text": "KAMI MENOLAK!",
+            "t": 0.25,
+            "style": "speech",
+            "dur": 2.2
+          }
+        }
+      ],
+      "note": "Orang Banda menolak & dagang diam-diam"
+    },
+    {
+      "start": 33.4,
+      "end": 38.21,
+      "mode": "scene",
+      "env": "battlefield",
+      "dateBadge": "1609 · INSIDEN VERHOEFF",
+      "year": "1609",
+      "ambience": "battle",
+      "props": [
+        {
+          "icon": "battle",
+          "x": 0.51,
+          "y": 0.6,
+          "size": 0.88,
+          "t": 1.1
+        }
+      ],
+      "characters": [
+        {
+          "id": "verhoeff",
+          "x": 0.28,
+          "y": 0.72,
+          "pose": "fight",
+          "expr": "angry",
+          "face": "right",
+          "hold": "sword",
+          "fall": 2.6,
+          "poseAt": [
+            {
+              "t": 2.5,
+              "pose": "shock",
+              "expr": "dead"
+            }
+          ]
+        },
+        {
+          "id": "orang_kaya",
+          "x": 0.73,
+          "y": 0.72,
+          "pose": "fight",
+          "expr": "angry",
+          "face": "left",
+          "hold": "keris"
+        }
+      ],
+      "note": "1609 bentrokan, laksamana tewas"
+    },
+    {
+      "start": 38.21,
+      "end": 41.58,
+      "mode": "scene",
+      "env": "treaty_hall",
+      "dateBadge": "MASALAH 3 · J.P. COEN",
+      "ambience": "court",
+      "props": [
+        {
+          "icon": "voc_crest",
+          "x": 0.22,
+          "y": 0.58,
+          "size": 0.8,
+          "t": 0.35
+        }
+      ],
+      "characters": [
+        {
+          "id": "coen",
+          "x": 0.54,
+          "y": 0.72,
+          "pose": "point",
+          "expr": "angry",
+          "face": "front",
+          "hold": "sword",
+          "bubble": {
+            "text": "J.P. COEN",
+            "t": 0.5,
+            "style": "badge",
+            "dur": 2.5
+          }
+        }
+      ],
+      "note": "Jan Pieterszoon Coen masuk"
+    },
+    {
+      "start": 41.58,
+      "end": 47.23,
+      "mode": "map",
+      "camera": {
+        "center": [
+          122.0,
+          12.0
+        ],
+        "zoom": 2.35,
+        "drift": 0.03
+      },
+      "clearHighlights": true,
+      "dateBadge": "1621 · EKSPEDISI PERANG VOC",
+      "ambience": "ocean",
+      "highlights": [
+        {
+          "match": [
+            "Japan (Warring States)"
+          ],
+          "fill": "#3E5278",
+          "label": "JEPANG",
+          "labelAt": [
+            136.5,
+            36.5
+          ],
+          "labelSize": 34,
+          "flag": "japan_1621"
+        }
+      ],
+      "pins": [
+        {
+          "at": [
+            106.8,
+            -6.2
+          ],
+          "icon": "castle",
+          "label": "Batavia",
+          "labelSide": "bottom",
+          "size": 0.82
+        },
+        {
+          "at": [
+            129.9,
+            -4.52
+          ],
+          "icon": "nutmeg",
+          "label": "Banda",
+          "labelSide": "bottom",
+          "size": 0.95
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            107.6,
+            -6.0
+          ],
+          "to": [
+            129.0,
+            -4.5
+          ],
+          "kind": "ship",
+          "color": "#D45A1A",
+          "sailFlag": "voc",
+          "count": 3,
+          "t0": 0.4,
+          "t1": 3.5
+        },
+        {
+          "from": [
+            129.6,
+            33.0
+          ],
+          "to": [
+            129.9,
+            -4.0
+          ],
+          "via": [
+            134.8,
+            15.0
+          ],
+          "kind": "ship",
+          "color": "#2C3E6B",
+          "sailFlag": "japan_1621",
+          "count": 2,
+          "t0": 1.3,
+          "t1": 4.4
+        }
+      ],
+      "characters": [
+        {
+          "id": "ronin",
+          "at": [
+            117.5,
+            19.0
+          ],
+          "pose": "fight",
+          "expr": "angry",
+          "face": "right",
+          "hold": "dao",
+          "size": 1.0,
+          "enter": 1.6
+        }
+      ],
+      "note": "1621 kapal perang VOC & tentara Jepang"
+    },
+    {
+      "start": 47.23,
+      "end": 51.96,
+      "mode": "scene",
+      "env": "dark_banda",
+      "dateBadge": "TANPA PERUNDINGAN",
+      "ambience": "storm",
+      "props": [
+        {
+          "icon": "treaty",
+          "x": 0.51,
+          "y": 0.58,
+          "size": 0.68,
+          "t": 0.35
+        },
+        {
+          "icon": "cross",
+          "x": 0.51,
+          "y": 0.58,
+          "size": 0.48,
+          "t": 0.75
+        }
+      ],
+      "characters": [
+        {
+          "id": "coen",
+          "x": 0.27,
+          "y": 0.72,
+          "pose": "point",
+          "expr": "angry",
+          "face": "right",
+          "hold": "sword",
+          "bubble": {
+            "text": "TAK ADA RUNDING!",
+            "t": 0.35,
+            "style": "speech",
+            "dur": 2.8
+          }
+        },
+        {
+          "id": "ronin",
+          "x": 0.74,
+          "y": 0.72,
+          "pose": "hold",
+          "expr": "angry",
+          "face": "left",
+          "hold": "dao",
+          "enter": 0.4
+        }
+      ],
+      "note": "Tidak ada perundingan, singkirkan orangnya"
+    },
+    {
+      "start": 51.96,
+      "end": 56.34,
+      "mode": "scene",
+      "env": "banda_mountain",
+      "dateBadge": "TRAGEDI BANDA · 1621",
+      "ambience": "storm",
+      "characters": [
+        {
+          "id": "orang_kaya",
+          "x": 0.3,
+          "y": 0.72,
+          "moveTo": [
+            0.7,
+            0.72
+          ],
+          "moveStart": 0.35,
+          "moveEnd": 3.5,
+          "hop": false,
+          "pose": "sad",
+          "expr": "sad",
+          "face": "right"
+        }
+      ],
+      "callout": {
+        "text": "MENGUNGSI KE PEGUNUNGAN",
+        "x": 0.5,
+        "y": 0.28,
+        "dy": 0,
+        "t": 0.65
+      },
+      "note": "Ribuan tewas, kelaparan, mengungsi"
+    },
+    {
+      "start": 56.34,
+      "end": 58.75,
+      "mode": "map",
+      "camera": {
+        "center": [
+          120.5,
+          -5.2
+        ],
+        "zoom": 5.4,
+        "drift": 0.03
+      },
+      "clearHighlights": true,
+      "dateBadge": "PENGUSIRAN & PERBUDAKAN",
+      "ambience": "ocean",
+      "pins": [
+        {
+          "at": [
+            129.9,
+            -4.52
+          ],
+          "icon": "nutmeg",
+          "label": "Banda",
+          "labelSide": "top",
+          "size": 0.78
+        },
+        {
+          "at": [
+            134.8,
+            -8.4
+          ],
+          "icon": "city",
+          "label": "P. Kei",
+          "labelSide": "bottom",
+          "size": 0.68
+        },
+        {
+          "at": [
+            107.2,
+            -6.2
+          ],
+          "icon": "castle",
+          "label": "Batavia",
+          "labelSide": "bottom",
+          "size": 0.8
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            129.9,
+            -4.52
+          ],
+          "to": [
+            134.8,
+            -8.4
+          ],
+          "kind": "line",
+          "color": "#E8D8A0",
+          "t0": 0.2,
+          "t1": 1.3
+        },
+        {
+          "from": [
+            129.9,
+            -4.52
+          ],
+          "to": [
+            108.0,
+            -6.2
+          ],
+          "kind": "ship",
+          "color": "#B83228",
+          "sailFlag": "voc",
+          "t0": 0.3,
+          "t1": 2.0
+        }
+      ],
+      "note": "Ratusan dibawa sebagai budak"
+    },
+    {
+      "start": 58.75,
+      "end": 63.65,
+      "mode": "scene",
+      "env": "dark_banda",
+      "dateBadge": "8 MEI 1621 · BENTENG NASSAU",
+      "ambience": "storm",
+      "props": [
+        {
+          "icon": "memorial",
+          "x": 0.5,
+          "y": 0.66,
+          "size": 1.55,
+          "t": 0.25
+        }
+      ],
+      "callout": {
+        "text": "44 ORANG KAYA DIEKSEKUSI",
+        "x": 0.5,
+        "y": 0.28,
+        "dy": 0,
+        "t": 0.5
+      },
+      "note": "44 orang kaya diadili & dieksekusi"
+    },
+    {
+      "start": 63.65,
+      "end": 68.03,
+      "mode": "map",
+      "camera": {
+        "center": [
+          129.9,
+          -4.52
+        ],
+        "zoom": 9.0,
+        "drift": 0.03
+      },
+      "clearHighlights": true,
+      "dateBadge": "PENURUNAN POPULASI BANDA",
+      "ambience": "wind",
+      "pins": [
+        {
+          "at": [
+            129.9,
+            -4.52
+          ],
+          "icon": "memorial",
+          "label": "Kepulauan Banda",
+          "labelSide": "top",
+          "size": 0.98
+        }
+      ],
+      "callout": {
+        "text": "~15.000 → ~1.000 JIWA",
+        "at": [
+          129.9,
+          -4.52
+        ],
+        "dy": 240,
+        "t": 0.65
+      },
+      "note": "Penduduk merosot belasan ribu -> ~1.000"
+    },
+    {
+      "start": 68.03,
+      "end": 74.46,
+      "mode": "scene",
+      "env": "banda_island",
+      "dateBadge": "MASALAH 4 · KEBUN KOSONG",
+      "ambience": "jungle",
+      "props": [
+        {
+          "icon": "nutmeg",
+          "x": 0.72,
+          "y": 0.62,
+          "size": 1.0,
+          "t": 0.4
+        },
+        {
+          "icon": "question",
+          "x": 0.72,
+          "y": 0.44,
+          "size": 0.62,
+          "t": 1.3
+        }
+      ],
+      "characters": [
+        {
+          "id": "perkenier",
+          "x": 0.3,
+          "y": 0.72,
+          "pose": "shrug",
+          "expr": "worried",
+          "face": "right",
+          "bubble": {
+            "text": "SIAPA RAWAT PALA?",
+            "t": 1.2,
+            "style": "cloud",
+            "dur": 3.4
+          }
+        }
+      ],
+      "note": "Pulau pala tanpa perawat pala"
+    },
+    {
+      "start": 74.46,
+      "end": 79.84,
+      "mode": "map",
+      "camera": {
+        "center": [
+          123.5,
+          -5.0
+        ],
+        "zoom": 5.0,
+        "drift": 0.03
+      },
+      "clearHighlights": true,
+      "dateBadge": "SISTEM PERKENIER VOC",
+      "ambience": "ocean",
+      "pins": [
+        {
+          "at": [
+            129.9,
+            -4.52
+          ],
+          "icon": "nutmeg",
+          "label": "Kebun Perken",
+          "labelSide": "top",
+          "size": 0.95
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            119.4,
+            -5.1
+          ],
+          "to": [
+            129.4,
+            -4.5
+          ],
+          "kind": "ship",
+          "color": "#A84A2C",
+          "sailFlag": "voc",
+          "t0": 0.4,
+          "t1": 3.2
+        },
+        {
+          "from": [
+            115.2,
+            -8.3
+          ],
+          "to": [
+            129.5,
+            -4.7
+          ],
+          "kind": "ship",
+          "color": "#C46B30",
+          "sailFlag": "voc",
+          "t0": 1.1,
+          "t1": 3.8
+        }
+      ],
+      "characters": [
+        {
+          "id": "perkenier",
+          "at": [
+            117.2,
+            -1.6
+          ],
+          "pose": "hold",
+          "expr": "smug",
+          "face": "right",
+          "hold": "moneybag",
+          "enter": 1.3
+        }
+      ],
+      "callout": {
+        "text": "TANAH UNTUK PERKENIER",
+        "x": 0.5,
+        "y": 0.67,
+        "dy": 0,
+        "t": 1.8
+      },
+      "note": "Datangkan budak & bagi tanah ke pekebun Belanda"
+    },
+    {
+      "start": 79.84,
+      "end": 83.82,
+      "mode": "scene",
+      "env": "banda_island",
+      "dateBadge": "TANAH LELUHUR YANG HILANG",
+      "ambience": "jungle",
+      "props": [
+        {
+          "icon": "nutmeg",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 0.78,
+          "t": 0.3
+        }
+      ],
+      "characters": [
+        {
+          "id": "perkenier",
+          "x": 0.28,
+          "y": 0.72,
+          "pose": "point",
+          "expr": "smug",
+          "face": "right",
+          "hold": "moneybag"
+        },
+        {
+          "id": "orang_kaya",
+          "x": 0.73,
+          "y": 0.72,
+          "pose": "sad",
+          "expr": "sad",
+          "face": "left",
+          "hold": "sprout"
+        }
+      ],
+      "note": "Sisa orang Banda bekerja di tanah leluhur"
+    },
+    {
+      "start": 83.82,
+      "end": 90.21,
+      "mode": "map",
+      "camera": {
+        "center": [
+          28.0,
+          18.0
+        ],
+        "zoom": 1.12,
+        "drift": 0.02
+      },
+      "clearHighlights": true,
+      "dateBadge": "1667 · 46 TAHUN KEMUDIAN",
+      "ambience": "wind",
+      "highlights": [
+        {
+          "match": [
+            "Dutch Republic"
+          ],
+          "fill": "#D45A1A",
+          "label": "BELANDA",
+          "labelAt": [
+            6.0,
+            62.0
+          ],
+          "labelSize": 32,
+          "flag": "nl1667"
+        }
+      ],
+      "pins": [
+        {
+          "at": [
+            -74.0,
+            40.7
+          ],
+          "icon": "skyline",
+          "label": "Manhattan",
+          "labelSide": "bottom",
+          "size": 0.8
+        },
+        {
+          "at": [
+            129.7,
+            -4.55
+          ],
+          "icon": "nutmeg",
+          "label": "Pulau Run",
+          "labelSide": "bottom",
+          "size": 0.84
+        }
+      ],
+      "routes": [
+        {
+          "from": [
+            -74.0,
+            40.7
+          ],
+          "to": [
+            129.7,
+            -4.55
+          ],
+          "via": [
+            28.0,
+            42.0
+          ],
+          "kind": "trade",
+          "color": "#FFE14D",
+          "t0": 0.5,
+          "t1": 3.8
+        }
+      ],
+      "callout": {
+        "text": "PERJANJIAN BREDA 1667",
+        "x": 0.5,
+        "y": 0.24,
+        "dy": 0,
+        "t": 1.0
+      },
+      "note": "46 tahun kemudian: Manhattan demi Run"
+    },
+    {
+      "start": 90.21,
+      "end": 93.71,
+      "mode": "scene",
+      "env": "dark_banda",
+      "dateBadge": "HARGA SEBUTIR PALA",
+      "ambience": "storm",
+      "props": [
+        {
+          "icon": "nutmeg",
+          "x": 0.5,
+          "y": 0.62,
+          "size": 1.6,
+          "t": 0.2
+        }
+      ],
+      "callout": {
+        "text": "DIBAYAR DENGAN NYAWA",
+        "x": 0.5,
+        "y": 0.29,
+        "dy": 0,
+        "t": 0.55
+      },
+      "note": "Harga pala dibayar nyawa orang lain"
+    },
+    {
+      "start": 93.71,
+      "end": 100.63,
+      "mode": "scene",
+      "env": "hoorn_square",
+      "dateBadge": "HOORN, BELANDA · HARI INI",
+      "ambience": "city",
+      "characters": [
+        {
+          "id": "perkenier",
+          "x": 0.2,
+          "y": 0.72,
+          "pose": "point",
+          "expr": "open",
+          "face": "right",
+          "size": 0.92,
+          "bubble": {
+            "text": "PAHLAWAN?",
+            "t": 3.4,
+            "style": "speech",
+            "dur": 3.4
+          }
+        },
+        {
+          "id": "orang_kaya",
+          "x": 0.8,
+          "y": 0.72,
+          "pose": "think",
+          "expr": "sad",
+          "face": "left",
+          "size": 0.92,
+          "bubble": {
+            "text": "PENJAHAT?",
+            "t": 4.4,
+            "style": "badge",
+            "dur": 3.2
+          }
+        }
+      ],
+      "note": "Patung Coen di Hoorn: pahlawan / penjahat?"
+    },
+    {
+      "start": 100.63,
+      "end": 106.06,
+      "mode": "map",
+      "camera": {
+        "center": [
+          127.6,
+          -4.6
+        ],
+        "zoom": 7.0,
+        "drift": 0.03
+      },
+      "clearHighlights": true,
+      "dateBadge": "SEJARAH YANG TERLUPAKAN",
+      "ambience": "ocean",
+      "pins": [
+        {
+          "at": [
+            129.9,
+            -4.52
+          ],
+          "icon": "nutmeg",
+          "label": "Kepulauan Banda",
+          "labelSide": "top",
+          "size": 1.0
+        }
+      ],
+      "characters": [
+        {
+          "id": "orang_kaya",
+          "at": [
+            121.6,
+            -8.2
+          ],
+          "pose": "think",
+          "expr": "worried",
+          "face": "right",
+          "size": 1.0
+        }
+      ],
+      "callout": {
+        "text": "TULIS DI KOMENTAR!",
+        "at": [
+          129.9,
+          -4.52
+        ],
+        "dy": 240,
+        "t": 1.8
+      },
+      "note": "Kenapa jarang dibahas di pelajaran sejarah?"
+    }
+  ],
+  "sfx": [
+    {
+      "t": 0.22,
+      "file": "gong.wav",
+      "gain": 0.65
+    },
+    {
+      "t": 0.88,
+      "file": "waves.wav",
+      "gain": 0.45
+    },
+    {
+      "t": 4.55,
+      "file": "whoosh.wav",
+      "gain": 0.55
+    },
+    {
+      "t": 5.07,
+      "file": "pop.wav",
+      "gain": 0.48
+    },
+    {
+      "t": 6.11,
+      "file": "pop.wav",
+      "gain": 0.48
+    },
+    {
+      "t": 7.08,
+      "file": "pop.wav",
+      "gain": 0.48
+    },
+    {
+      "t": 8.16,
+      "file": "boom.wav",
+      "gain": 0.72
+    },
+    {
+      "t": 8.89,
+      "file": "bell.wav",
+      "gain": 0.55
+    },
+    {
+      "t": 10.67,
+      "file": "whoosh.wav",
+      "gain": 0.5
+    },
+    {
+      "t": 12.22,
+      "file": "pop.wav",
+      "gain": 0.48
+    },
+    {
+      "t": 14.94,
+      "file": "coins.wav",
+      "gain": 0.55
+    },
+    {
+      "t": 17.38,
+      "file": "waves.wav",
+      "gain": 0.45
+    },
+    {
+      "t": 19.64,
+      "file": "coins.wav",
+      "gain": 0.52
+    },
+    {
+      "t": 22.53,
+      "file": "horn.wav",
+      "gain": 0.65
+    },
+    {
+      "t": 25.43,
+      "file": "paper.wav",
+      "gain": 0.6
+    },
+    {
+      "t": 28.29,
+      "file": "bounce.wav",
+      "gain": 0.5
+    },
+    {
+      "t": 30.66,
+      "file": "whoosh.wav",
+      "gain": 0.5
+    },
+    {
+      "t": 32.06,
+      "file": "coins.wav",
+      "gain": 0.48
+    },
+    {
+      "t": 34.75,
+      "file": "clash.wav",
+      "gain": 0.68
+    },
+    {
+      "t": 36.38,
+      "file": "boom.wav",
+      "gain": 0.65
+    },
+    {
+      "t": 37.15,
+      "file": "bell.wav",
+      "gain": 0.58
+    },
+    {
+      "t": 38.61,
+      "file": "sword_draw.wav",
+      "gain": 0.62
+    },
+    {
+      "t": 39.73,
+      "file": "war_drum.wav",
+      "gain": 0.62
+    },
+    {
+      "t": 42.26,
+      "file": "war_drum.wav",
+      "gain": 0.62
+    },
+    {
+      "t": 43.56,
+      "file": "horn.wav",
+      "gain": 0.6
+    },
+    {
+      "t": 44.97,
+      "file": "march.wav",
+      "gain": 0.52
+    },
+    {
+      "t": 48.18,
+      "file": "tear.wav",
+      "gain": 0.58
+    },
+    {
+      "t": 50.45,
+      "file": "boom.wav",
+      "gain": 0.68
+    },
+    {
+      "t": 52.31,
+      "file": "whoosh.wav",
+      "gain": 0.48
+    },
+    {
+      "t": 54.37,
+      "file": "bell.wav",
+      "gain": 0.55
+    },
+    {
+      "t": 56.63,
+      "file": "waves.wav",
+      "gain": 0.45
+    },
+    {
+      "t": 59.24,
+      "file": "gong.wav",
+      "gain": 0.68
+    },
+    {
+      "t": 61.94,
+      "file": "bell.wav",
+      "gain": 0.55
+    },
+    {
+      "t": 64.53,
+      "file": "bell.wav",
+      "gain": 0.6
+    },
+    {
+      "t": 68.42,
+      "file": "whoosh.wav",
+      "gain": 0.48
+    },
+    {
+      "t": 70.6,
+      "file": "pop.wav",
+      "gain": 0.48
+    },
+    {
+      "t": 75.11,
+      "file": "march.wav",
+      "gain": 0.5
+    },
+    {
+      "t": 77.42,
+      "file": "coins.wav",
+      "gain": 0.5
+    },
+    {
+      "t": 80.72,
+      "file": "bell.wav",
+      "gain": 0.52
+    },
+    {
+      "t": 84.2,
+      "file": "whoosh.wav",
+      "gain": 0.52
+    },
+    {
+      "t": 86.06,
+      "file": "chime.wav",
+      "gain": 0.52
+    },
+    {
+      "t": 90.63,
+      "file": "gong.wav",
+      "gain": 0.65
+    },
+    {
+      "t": 94.13,
+      "file": "whoosh.wav",
+      "gain": 0.5
+    },
+    {
+      "t": 97.72,
+      "file": "pop.wav",
+      "gain": 0.48
+    },
+    {
+      "t": 99.11,
+      "file": "bell.wav",
+      "gain": 0.55
+    },
+    {
+      "t": 101.06,
+      "file": "gong.wav",
+      "gain": 0.62
+    },
+    {
+      "t": 104.16,
+      "file": "ding.wav",
+      "gain": 0.5
+    }
+  ]
+}

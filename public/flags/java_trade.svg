@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90">
+  <!-- Nusantara / Javanese Maritime Trade Flag (Gula Kelapa Stripes) -->
+  <rect width="120" height="18" y="0" fill="#B82424"/>
+  <rect width="120" height="18" y="18" fill="#F8F5EC"/>
+  <rect width="120" height="18" y="36" fill="#B82424"/>
+  <rect width="120" height="18" y="54" fill="#F8F5EC"/>
+  <rect width="120" height="18" y="72" fill="#B82424"/>
+  <rect width="120" height="90" fill="none" stroke="#161616" stroke-width="3"/>
+</svg>
