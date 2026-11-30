@@ -222,10 +222,10 @@
       "mode": "map",
       "camera": {
         "center": [
-          126.5,
-          -4.5
+          125.0,
+          -4.6
         ],
-        "zoom": 5.6,
+        "zoom": 5.2,
         "drift": 0.04
       },
       "clearHighlights": true,
@@ -235,10 +235,10 @@
         {
           "icon": "voc_crest",
           "at": [
-            128.8,
+            131.2,
             -4.4
           ],
-          "size": 1.85,
+          "size": 1.45,
           "t": 0.25
         }
       ],
@@ -246,20 +246,20 @@
         {
           "id": "coen",
           "at": [
-            120.8,
-            -5.0
+            117.2,
+            -5.6
           ],
           "pose": "hold",
           "expr": "smug",
           "face": "right",
           "hold": "flag",
           "holdFlag": "voc",
-          "size": 1.05,
+          "size": 0.96,
           "enter": 0.4
         }
       ],
       "callout": {
-        "text": "PERUSAHAAN DAGANG VOC",
+        "text": "V.O.C. BELANDA",
         "x": 0.5,
         "y": 0.25,
         "dy": 0,
@@ -360,10 +360,10 @@
       "mode": "map",
       "camera": {
         "center": [
-          107.0,
+          103.5,
           9.5
         ],
-        "zoom": 2.15,
+        "zoom": 2.05,
         "drift": 0.03
       },
       "clearHighlights": true,
@@ -676,8 +676,8 @@
         {
           "id": "orang_kaya",
           "at": [
-            123.4,
-            -2.8
+            122.2,
+            -3.2
           ],
           "pose": "shrug",
           "expr": "smug",
@@ -869,8 +869,8 @@
         {
           "id": "ronin",
           "at": [
-            117.5,
-            19.0
+            112.5,
+            13.5
           ],
           "pose": "fight",
           "expr": "angry",
@@ -959,7 +959,7 @@
         }
       ],
       "callout": {
-        "text": "MENGUNGSI KE PEGUNUNGAN",
+        "text": "LARI KE PEGUNUNGAN",
         "x": 0.5,
         "y": 0.28,
         "dy": 0,
@@ -1064,7 +1064,7 @@
         }
       ],
       "callout": {
-        "text": "44 ORANG KAYA DIEKSEKUSI",
+        "text": "44 ORANG KAYA",
         "x": 0.5,
         "y": 0.28,
         "dy": 0,
